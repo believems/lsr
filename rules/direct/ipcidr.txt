@@ -1,7 +1,7 @@
 # NAME: direct
 # AUTHOR: believems
 # TYPE: ipcidr
-# UPDATED: 2026-12-01 21:54:40 CST
+# UPDATED: 2026-12-03 03:49:14 CST
 # TOTAL: 3
 11.0.0.0/8
 122.51.209.123/32

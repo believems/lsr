@@ -1,6 +1,6 @@
 # NAME: block
 # AUTHOR: believems
 # TYPE: adblock
-# UPDATED: 2026-12-01 21:54:40 CST
+# UPDATED: 2026-12-03 03:49:14 CST
 # TOTAL: 1
 ||dc-dragate-cn.heytapmobi.com^
