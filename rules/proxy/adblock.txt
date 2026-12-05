@@ -1,7 +1,7 @@
 # NAME: proxy
 # AUTHOR: believems
 # TYPE: adblock
-# UPDATED: 2026-12-04 20:39:00 CST
+# UPDATED: 2026-12-05 13:45:56 CST
 # TOTAL: 54
 ||6park.com^
 ||appraven.net^
