@@ -1,7 +1,7 @@
 # NAME: direct
 # AUTHOR: believems
 # TYPE: ipcidr
-# UPDATED: 2026-12-09 17:13:39 CST
+# UPDATED: 2026-12-10 20:39:51 CST
 # TOTAL: 3
 payload:
   - '11.0.0.0/8'
