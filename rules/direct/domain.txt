@@ -1,7 +1,7 @@
 # NAME: direct
 # AUTHOR: believems
 # TYPE: domain
-# UPDATED: 2026-12-11 21:21:24 CST
+# UPDATED: 2026-12-12 21:26:25 CST
 # TOTAL: 11
 .bigmodel.cn
 cnpc
