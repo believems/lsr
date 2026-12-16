@@ -1,6 +1,6 @@
 # NAME: block
 # AUTHOR: believems
 # TYPE: domain
-# UPDATED: 2026-12-16 02:00:01 CST
+# UPDATED: 2026-12-16 18:51:53 CST
 # TOTAL: 1
 .dc-dragate-cn.heytapmobi.com
