@@ -1,7 +1,7 @@
 # NAME: direct
 # AUTHOR: believems
 # TYPE: adblock
-# UPDATED: 2026-12-19 11:38:54 CST
+# UPDATED: 2026-12-20 11:23:08 CST
 # TOTAL: 11
 ||11.0.0.0/8^
 ||122.51.209.123/32^
