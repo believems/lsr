@@ -43,7 +43,13 @@ IP_CATS = ["direct", "google", "media", "safe", "telegram"]
 # 自定义分类 → 目标品类（域名）；direct 的 IP 段目标＝direct(ip 品类)
 CUSTOM_TARGET = {"ai": "ai", "block": "ads", "direct": "direct-lite", "proxy": "proxy-lite"}
 
-# 与 converter.py 同款 IPv4/IPv6(+CIDR) 判定
+# 与 converter.py 同款 IPv4/IPv6(+CIDR) 判定：已弃正则，改 ipaddress 权威判定（is_cidr）
+
+WARNINGS = []
+
+
+def log(msg: str) -> None:
+    print(msg, flush=True)
 
 
 def warn(msg: str) -> None:
@@ -77,7 +83,7 @@ def is_cidr(value: str) -> bool:
 
 
 def normalize_cidr(value: str) -> str:
-    """短写 CIDR 补全（10.0.0/8→10.0.0.0.0? 不——按段补零 10.0.0→10.0.0.0），非法抛错。"""
+    """短写 CIDR 补全（10.0.0/8→10.0.0.0/8，按段补零），非法抛错。"""
     if "/" not in value:
         ipaddress.ip_address(value)
         return value
