@@ -97,6 +97,7 @@ jobs:
 
       - name: Compose final config (build-config)
         run: |
+          pip install pyyaml
           python build-config.py
           # 占位符不是合法 URL/值，mihomo -t 前替换为 dummy（产物本身保留占位符字面量）
           python - <<'PY'
