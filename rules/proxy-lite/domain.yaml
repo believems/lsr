@@ -1,8 +1,8 @@
 # NAME: proxy-lite
 # AUTHOR: believems
 # TYPE: domain
-# UPDATED: 2026-12-26 23:09:10 CST
-# TOTAL: 18542
+# UPDATED: 2026-12-26 23:40:17 CST
+# TOTAL: 18543
 payload:
   - '+.sis001.com'
   - '+.6park.com'
@@ -48,6 +48,7 @@ payload:
   - '+.brew.sh'
   - '+.appraven.net'
   - '+.google.com'
+  - '+.static.cloudflareinsights.com'
   - '+.aaa'
   - '+.aarp'
   - '+.abb'

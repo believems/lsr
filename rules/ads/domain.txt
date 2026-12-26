@@ -1,7 +1,7 @@
 # NAME: ads
 # AUTHOR: believems
 # TYPE: domain
-# UPDATED: 2026-12-26 23:09:09 CST
+# UPDATED: 2026-12-26 23:40:17 CST
 # TOTAL: 12230
 +.dc-dragate-cn.heytapmobi.com
 +.audio.ad

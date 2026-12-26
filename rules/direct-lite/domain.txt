@@ -1,7 +1,7 @@
 # NAME: direct-lite
 # AUTHOR: believems
 # TYPE: domain
-# UPDATED: 2026-12-26 23:09:09 CST
+# UPDATED: 2026-12-26 23:40:17 CST
 # TOTAL: 32510
 +.klszkj.com
 +.ledupeiyou.com

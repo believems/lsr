@@ -1,8 +1,8 @@
 # NAME: proxy@direct
 # AUTHOR: believems
 # TYPE: domain
-# UPDATED: 2026-12-26 23:09:10 CST
-# TOTAL: 295
+# UPDATED: 2026-12-26 23:40:17 CST
+# TOTAL: 291
 payload:
   - '+.21vbc.com'
   - '+.21vbluecloud.com'
@@ -160,10 +160,6 @@ payload:
   - '+.store.storeimages.cdn-apple.com'
   - '+.updates.cdn-apple.com'
   - '+.updates-http.cdn-apple.com'
-  - 'challenges.cloudflare.com'
-  - 'a.nel.cloudflare.com'
-  - 'stun.cloudflare.com'
-  - 'static.cloudflareinsights.com'
   - '+.engkoo.com'
   - 'alt1-mtalk.google.com'
   - 'alt2-mtalk.google.com'

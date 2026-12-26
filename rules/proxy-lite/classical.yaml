@@ -1,10 +1,10 @@
 # NAME: proxy-lite
 # AUTHOR: believems
 # TYPE: classical
-# UPDATED: 2026-12-26 23:09:10 CST
+# UPDATED: 2026-12-26 23:40:17 CST
 # DOMAIN-KEYWORD: 1
-# DOMAIN-SUFFIX: 18476
-# TOTAL: 18543
+# DOMAIN-SUFFIX: 18477
+# TOTAL: 18544
 payload:
   - DOMAIN-SUFFIX,sis001.com
   - DOMAIN-SUFFIX,6park.com
@@ -51,6 +51,7 @@ payload:
   - DOMAIN-SUFFIX,brew.sh
   - DOMAIN-SUFFIX,appraven.net
   - DOMAIN-SUFFIX,google.com
+  - DOMAIN-SUFFIX,static.cloudflareinsights.com
   - DOMAIN-SUFFIX,aaa
   - DOMAIN-SUFFIX,aarp
   - DOMAIN-SUFFIX,abb

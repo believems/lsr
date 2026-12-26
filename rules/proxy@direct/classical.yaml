@@ -1,10 +1,10 @@
 # NAME: proxy@direct
 # AUTHOR: believems
 # TYPE: classical
-# UPDATED: 2026-12-26 23:09:10 CST
+# UPDATED: 2026-12-26 23:40:17 CST
 # DOMAIN-KEYWORD: 0
 # DOMAIN-SUFFIX: 204
-# TOTAL: 295
+# TOTAL: 291
 payload:
   - DOMAIN-SUFFIX,21vbc.com
   - DOMAIN-SUFFIX,21vbluecloud.com
@@ -162,10 +162,6 @@ payload:
   - DOMAIN-SUFFIX,store.storeimages.cdn-apple.com
   - DOMAIN-SUFFIX,updates.cdn-apple.com
   - DOMAIN-SUFFIX,updates-http.cdn-apple.com
-  - DOMAIN,challenges.cloudflare.com
-  - DOMAIN,a.nel.cloudflare.com
-  - DOMAIN,stun.cloudflare.com
-  - DOMAIN,static.cloudflareinsights.com
   - DOMAIN-SUFFIX,engkoo.com
   - DOMAIN,alt1-mtalk.google.com
   - DOMAIN,alt2-mtalk.google.com
