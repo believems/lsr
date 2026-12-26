@@ -123,13 +123,13 @@ inject-rulesets:
 
 # —— 分组注入（R8 r4：地区池选择，界面可快速切地区）——
 # 国外AI = select，选项＝各地区隐藏 fallback 池（美国AI/日本AI/新加坡AI/韩国AI/
-# 香港AI/台湾AI/德国AI/英国AI，完整定义见 overlay/overlay.yaml）。
+# 台湾AI/德国AI/英国AI（香港按 BOSS 指令移除），完整定义见 overlay/overlay.yaml）。
 # BOSS 在界面选地区＝deliberate 手动；池内主备仅同国换 IP（不跨国）；
 # 守护仅在「所选地区全挂＋全局探测失败」极端时才可能跨区（r3 单池不可切已按 BOSS 拍板放宽）。
 # inject 段不引模板锚，*fall 展开为显式字段；filter 与上游地区组同款。示例：
 inject-groups:
   - name: 国外AI
-    definition: { name: 国外AI, type: select, proxies: [美国AI, 日本AI, 新加坡AI, 韩国AI, 香港AI, 台湾AI, 德国AI, 英国AI], icon: 'https://mihomo.echs.top/img/Painted/Fitness/Chat.png' }
+    definition: { name: 国外AI, type: select, proxies: [美国AI, 日本AI, 新加坡AI, 韩国AI, 台湾AI, 德国AI, 英国AI], icon: 'https://mihomo.echs.top/img/Painted/Fitness/Chat.png' }
   - name: 美国AI
     definition: { name: 美国AI, type: fallback, empty-fallback: REJECT, hidden: true, use: [link1], filter: '(?i)🇺🇸|美国|\bUS\b|\bunitedstates\b|\bunited\s?states\b' }
   # …其余地区池同构（日本/新加坡/韩国/香港/台湾/德国/英国），见 overlay
@@ -262,7 +262,7 @@ hf.co
 
 ### 3.6 地区池选择＋同国倒换（overlay 组注入，R8 r4）
 
-- overlay `inject-groups`：国外AI＝select，选项＝8 个地区隐藏 fallback 池（美国/日本/新加坡/韩国/香港/台湾/德国/英国 AI）。**界面可快速切地区**（BOSS deliberate 手动），恢复 r3 单池锁定丢失的切换能力（BOSS 2026-12-26 拍板放宽）。
+- overlay `inject-groups`：国外AI＝select，选项＝7 个地区隐藏 fallback 池（美国/日本/新加坡/韩国/台湾/德国/英国 AI；香港按 BOSS 指令移除）。**界面可快速切地区**（BOSS deliberate 手动），恢复 r3 单池锁定丢失的切换能力（BOSS 2026-12-26 拍板放宽）。
 - 同国倒换：每个池为 fallback＋地区 filter，池内主备仅在同国节点间换 IP（风控权重远低于跨国家跳）；池为 fallback 类型，mihomo 不会跨池自动跳。
 - 守护残留守恒：守护遍历 selector 组（含国外AI），仅当「所选地区池全挂＋全局探测失败」时才可能在国外AI 内跨地区池切换——极端罕见场景，如实呈报；正常使用（所选地区有活节点）守护不动。
 - 换地区＝界面直接选（无需改配置）；增删地区池＝改 overlay inject-groups 重合成。
@@ -284,7 +284,7 @@ hf.co
 - **V5 本机切换后**：`/rules` 断言新序；`/connections` 抽验 chatgpt.com 链路=国外AI；拉取 `/proxies` 核对「AI出口」池内节点名单全部属目标地区（复验 N1）；BOSS 真机验收。
 - **V6 泄密防线**：产物与仓库全文 grep `jfdddy`＝0 命中；`secret: '控制器密码'` 为占位符字面量；`url: '订阅链接1'` 占位符字面量仍在产物中（评审 P2-2）。
 - **V7 地区池静态断言（R8 r4）**：产物中「国外AI」type=select 且 `proxies` 恰为 overlay 声明的地区池列表（不含裸节点/下载轮询等上游原选项）；每个地区池 type=fallback、hidden=true、filter 与 overlay 一致、**`use`/`proxies` 非空**（复验 I2：缺节点来源组恒空＋empty-fallback: REJECT 会断流，mihomo -t 与 CI 不拦，须静态断言兜住）。
-- **V8 界面切换实测（r4）**：本机 `/proxies/国外AI` 的 `all`＝8 地区池；面板可手动选地区；选美国后 chatgpt.com 链路出口节点属美国面。
+- **V8 界面切换实测（r4）**：本机 `/proxies/国外AI` 的 `all`＝7 地区池（无香港）；面板可手动选地区；选美国后 chatgpt.com 链路出口节点属美国面。
 
 ## 5. 风险与边界
 
