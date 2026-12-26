@@ -12,7 +12,7 @@ area2: &area2 { use: [link1] }
 download: &download { use: [link1] }
 use: &use { use: [link1] }
 ipv6: true
-allow-lan: false
+allow-lan: true
 bind-address: '*'
 mode: rule
 log-level: error
@@ -35,7 +35,7 @@ profile: { store-selected: true, store-fake-ip: true }
 experimental: { quic-go-disable-gso: false, quic-go-disable-ecn: true, dialer-ip4p-convert: false }
 port: 0
 socks-port: 0
-mixed-port: 0
+mixed-port: 7890
 redir-port: 0
 tproxy-port: 0
 tun:
