@@ -16,6 +16,7 @@ env:
 jobs:
   build-and-commit:
     runs-on: ubuntu-latest
+    timeout-minutes: 30  # dnsmasq-china-lite（9.3 万条）mrs/srs 编译耗时较大，r4 P2-5
     permissions:
       contents: write      # 允许推送文件到仓库
       pull-requests: write # 允许操作 Pull Request
@@ -32,10 +33,10 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Run converter script
+      - name: Merge upstream rule-sets (r4 合并单源管线)
         run: |
-          python converter.py
-        continue-on-error: false  # 脚本失败时停止工作流
+          python merge-upstream.py
+        continue-on-error: false  # 失败即红（上游格式变化/删文件的唯一闸门）
 
       - name: Download and setup Mihomo
         run: |
@@ -66,7 +67,7 @@ jobs:
               fi
             fi
           done
-          
+
           # 转换ipcidr.yaml为ipcidr.mrs
           for yaml_file in rules/*/ipcidr.yaml; do
             if [ -f "$yaml_file" ]; then
@@ -81,7 +82,7 @@ jobs:
             fi
           done
 
-          # 转换singbox.json为singbox.srs
+          # 转换singbox.json为singbox.srs（仅 domain 品类，D10）
           for json_file in rules/*/singbox.json; do
             if [ -f "$json_file" ]; then
               srs_file="${json_file%.json}.srs"
@@ -108,61 +109,51 @@ jobs:
           PY
           ./mihomo -t -f /tmp/ci-check.yaml -d /tmp/mihomo-check
 
-      - name: Clean up Mihomo, Sing-box
-        run: |
-          rm -rf mihomo*
-          rm -rf sing-box*
-
-      - name: Verify output files
+      - name: Verify output files (r4 find-based：有 domain.yaml 才校 domain 族、有 ipcidr.yaml 才校 ipcidr 族)
         run: |
           echo "检查输出文件："
           ls -lR rules/
-          for group_dir in rules/*; do
-            if [ -d "$group_dir" ]; then
-              group=$(basename "$group_dir")
-              echo "检查组：$group"
-              if [ -f "$group_dir/domain.yaml" ]; then
-                echo "找到 Domain YAML 文件：$group_dir/domain.yaml"
-                head -n 5 "$group_dir/domain.yaml"
-              else
-                echo "错误：未找到 $group_dir/domain.yaml" >&2
-                exit 1
-              fi
-              if [ -f "$group_dir/domain.mrs" ]; then
-                echo "找到 Domain MRS 文件：$group_dir/domain.mrs"
-                head -n 5 "$group_dir/domain.mrs"
-              else
-                echo "错误：未找到 $group_dir/domain.mrs" >&2
-                exit 1
-              fi
-              if [ -f "$group_dir/ipcidr.yaml" ]; then
-                echo "找到 IPCIDR YAML 文件：$group_dir/ipcidr.yaml"
-                head -n 5 "$group_dir/ipcidr.yaml"
-                if [ -f "$group_dir/ipcidr.mrs" ]; then
-                  echo "找到 IPCIDR MRS 文件：$group_dir/ipcidr.mrs"
-                  head -n 5 "$group_dir/ipcidr.mrs"
+          fail=0
+          for group_dir in rules/*/; do
+            [ -d "$group_dir" ] || continue
+            group=$(basename "$group_dir")
+            echo "检查品类：$group"
+            if [ -f "$group_dir/domain.yaml" ]; then
+              for f in domain.yaml domain.mrs classical.txt adblock.txt singbox.json singbox.srs; do
+                if [ -f "$group_dir/$f" ]; then
+                  echo "  ✓ $f"
                 else
-                  echo "错误：未找到 $group_dir/ipcidr.mrs" >&2
-                  exit 1
+                  echo "  ✗ 缺 $f" >&2; fail=1
                 fi
-              else
-                echo "未找到 IPCIDR YAML 文件：$group_dir/ipcidr.yaml (可选)"
-              fi
-              if [ -f "$group_dir/singbox.srs" ]; then
-                echo "找到 SingBox SRS 文件：$group_dir/singbox.srs"
-                head -n 5 "$group_dir/singbox.srs"
-              else
-                echo "错误：未找到 $group_dir/singbox.srs" >&2
-                exit 1
-              fi
+              done
+            fi
+            if [ -f "$group_dir/ipcidr.yaml" ]; then
+              for f in ipcidr.yaml ipcidr.mrs ipcidr-classical.txt; do
+                if [ -f "$group_dir/$f" ]; then
+                  echo "  ✓ $f"
+                else
+                  echo "  ✗ 缺 $f" >&2; fail=1
+                fi
+              done
+            fi
+            if [ ! -f "$group_dir/domain.yaml" ] && [ ! -f "$group_dir/ipcidr.yaml" ]; then
+              echo "  ✗ 品类目录既无 domain.yaml 也无 ipcidr.yaml" >&2; fail=1
             fi
           done
+          # r4：合并单源后 rules/block、rules/proxy 遗留目录必须不存在
+          for legacy in rules/block rules/proxy; do
+            if [ -e "$legacy" ]; then
+              echo "  ✗ 遗留目录 $legacy 未清理" >&2; fail=1
+            fi
+          done
+          exit $fail
 
       - name: Commit and push changes
         run: |
           git config user.name "GitHub Actions Bot"
           git config user.email "actions@github.com"
-          git add mihomo.yaml rules/*/*
+          # -A 含删除语义（遗留目录清理），r4 P2-1
+          git add -A rules/ mihomo.yaml
           if git diff --staged --quiet; then
             echo "没有文件变更，无需提交"
           else
@@ -171,6 +162,13 @@ jobs:
           fi
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Clean up Mihomo, Sing-box (r4 修复：精确文件名，不再连删 mihomo.yaml——F13)
+        if: always()
+        run: |
+          rm -f ./mihomo
+          rm -f ./sing-box
+          rm -rf ./sing-box-*-linux-amd64
 
       - name: Delete Workflow Runs
         uses: Mattraks/delete-workflow-runs@v2

@@ -17,8 +17,8 @@
 校验（全过才写盘，任一失败退出码非零）:
   1. YAML compose + safe_load 通过（悬空 alias / 语法错误在此拦截）
   2. rules/sub-rules 引用的 rule-provider 与策略目标存在
-  3. 规则层不变量: SUB-RULE,(RULE-SET,ai@custom),... 位于 RULE-SET,ads,REJECT 之前
-  4. DNS 层不变量: 'rule-set:ai@custom' 策略键位于 'rule-set:ads' 之前
+  3. 规则层不变量: SUB-RULE,(RULE-SET,ai),... 与 RULE-SET,ads,REJECT 均存在（合并版 ai 在 ads 后，存在性断言）
+  4. DNS 层不变量: 'rule-set:ai' 策略键位于 'rule-set:ads' 之前
      （mihomo nameserver-policy 按声明序 first-match-wins）
   5. 占位符字面量仍在（订阅链接1 / 控制器密码）且不含真实订阅域
   6. V7 出口锁定静态断言（国外AI 单选项 AI出口；AI出口 fallback + use/proxies 非空 + hidden）
@@ -131,10 +131,11 @@ def list_item_prefix(lines: list, start: int, end: int) -> str:
 # MARK: - Overlay 解析
 
 def parse_overlay(overlay_text: str):
-    """拆 overlay：enabled 开关 / 顶层替换块 / inject-rulesets / inject-groups（结构化）。"""
+    """拆 overlay：enabled 开关 / 顶层替换块 / text-replacements / inject-rulesets / inject-groups。"""
     lines = lines_of(overlay_text)
     enabled = True
     replacement_blocks = []
+    text_replacements = {}
     ruleset_lines = []
     group_lines = []
 
@@ -155,6 +156,13 @@ def parse_overlay(overlay_text: str):
         if key == "enabled":
             value = line.split(":", 1)[1].strip().lower()
             enabled = value != "false"
+        elif key == "text-replacements":
+            loaded = yaml.safe_load("\n".join(block))
+            if isinstance(loaded, dict):
+                loaded = loaded.get("text-replacements", {})
+            if not isinstance(loaded, dict):
+                raise SystemExit("overlay text-replacements 必须是 old→new 映射字典")
+            text_replacements.update({str(k): str(v) for k, v in loaded.items()})
         elif key == "inject-rulesets":
             ruleset_lines.extend(block)
         elif key == "inject-groups":
@@ -169,7 +177,7 @@ def parse_overlay(overlay_text: str):
     groups = yaml.safe_load("\n".join(group_lines)) if group_lines else []
     if isinstance(groups, dict):
         groups = groups.get("inject-groups", [])
-    return enabled, replacement_blocks, rulesets or [], groups or []
+    return enabled, replacement_blocks, text_replacements, rulesets or [], groups or []
 
 
 # MARK: - 原位替换（同 ClashBarX apply 语义）
@@ -425,17 +433,18 @@ def validate(joined: str, overlay_rulesets: list, overlay_groups: list) -> None:
     rule_texts = [str(r) for r in rules]
 
     # 3) 规则层不变量
-    ai_idx = next((i for i, r in enumerate(rule_texts) if r == "SUB-RULE,(RULE-SET,ai@custom),sub-ai"), None)
+    # r4 合并版：规则层为存在性断言（合并集 ai 在 ads 之后——防风控由 DNS 层前置＋冲突剔除承担）
+    ai_idx = next((i for i, r in enumerate(rule_texts) if r == "SUB-RULE,(RULE-SET,ai),sub-ai"), None)
     ads_idx = next((i for i, r in enumerate(rule_texts) if r == "RULE-SET,ads,REJECT"), None)
-    if ai_idx is None or ads_idx is None or ai_idx >= ads_idx:
-        raise SystemExit(f"规则层不变量失败: ai@custom({ai_idx}) 必须先于 ads({ads_idx})")
+    if ai_idx is None or ads_idx is None:
+        raise SystemExit(f"规则层不变量失败: ai({ai_idx})/ads({ads_idx}) 不存在")
 
     # 4) DNS 层不变量（声明序 first-match-wins）
     policy = (doc.get("dns") or {}).get("nameserver-policy") or {}
     policy_keys = list(policy.keys())
-    if "rule-set:ai@custom" not in policy_keys or "rule-set:ads" not in policy_keys \
-            or policy_keys.index("rule-set:ai@custom") > policy_keys.index("rule-set:ads"):
-        raise SystemExit(f"DNS 层不变量失败: 'rule-set:ai@custom' 必须先于 'rule-set:ads'（现序: {policy_keys}）")
+    if "rule-set:ai" not in policy_keys or "rule-set:ads" not in policy_keys \
+            or policy_keys.index("rule-set:ai") > policy_keys.index("rule-set:ads"):
+        raise SystemExit(f"DNS 层不变量失败: 'rule-set:ai' 必须先于 'rule-set:ads'（现序: {policy_keys}）")
 
     # 2) 引用存在性（provider / 策略目标）
     providers = set((doc.get("rule-providers") or {}).keys())
@@ -513,7 +522,7 @@ def main() -> None:
     base_text = load_base(args.base)
     overlay_text = Path(args.overlay).read_text(encoding="utf-8")
 
-    enabled, replacement_blocks, rulesets, groups = parse_overlay(overlay_text)
+    enabled, replacement_blocks, text_replacements, rulesets, groups = parse_overlay(overlay_text)
     if not enabled:
         logger.info("overlay enabled: false——管道关闭，原样输出基座")
         Path(args.output).write_text(base_text, encoding="utf-8")
@@ -530,7 +539,7 @@ def main() -> None:
         for block in additions:
             lines.extend(block)
 
-    # 2) inject-rulesets 六处联动（按声明顺序，多规则集同锚时保持稳定序）
+    # 2) inject-rulesets（r4 合并版：仅剩 ai 的 DNS 注入单条；规则行/造 provider 由基座＋text-replacements 承担）
     for injection in rulesets:
         inject_ruleset(lines, injection)
 
@@ -539,7 +548,15 @@ def main() -> None:
 
     joined = "\n".join(lines) + "\n"
 
-    # 4) 校验（全过才写盘）
+    # 4) text-replacements 泛化文本替换（D8：15 条 providers URL＋DNS 组合键 ai 移除；未命中 fail loud）
+    for old, new in text_replacements.items():
+        count = joined.count(old)
+        if count == 0:
+            raise SystemExit(f"text-replacements 未命中（fail loud）: {old[:80]}…")
+        joined = joined.replace(old, new)
+        logger.info(f"text-replacement: {old[:60]}… → 命中 {count} 处")
+
+    # 5) 校验（全过才写盘）
     validate(joined, rulesets, groups)
 
     Path(args.output).write_text(joined, encoding="utf-8")

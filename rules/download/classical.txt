@@ -1,0 +1,39 @@
+# NAME: download
+# AUTHOR: believems
+# TYPE: classical
+# UPDATED: 2026-12-26 22:58:26 CST
+# DOMAIN-KEYWORD: 0
+# DOMAIN-SUFFIX: 17
+# TOTAL: 32
+DOMAIN,docker-pinata-support.s3.amazonaws.com
+DOMAIN,docker-images-prod.6aa30f8b08e16409b46e0173d6de2f56.r2.cloudflarestorage.com
+DOMAIN-SUFFIX,docker.com
+DOMAIN-SUFFIX,dockerstatic.com
+DOMAIN,codeload.github.com
+DOMAIN,media.githubusercontent.com
+DOMAIN,objects.githubusercontent.com
+DOMAIN,drive.usercontent.google.com
+DOMAIN,drive-data-export.usercontent.google.com
+DOMAIN,drive-data-export-eu.usercontent.google.com
+DOMAIN-SUFFIX,mypikpak.com
+DOMAIN-SUFFIX,pickpackapp.com
+DOMAIN-SUFFIX,pikpakdrive.com
+DOMAIN,packages.wolfi.dev
+DOMAIN-SUFFIX,compose-spec.io
+DOMAIN,static.crates.io
+DOMAIN-SUFFIX,docker.io
+DOMAIN-SUFFIX,pikpak.io
+DOMAIN,o4504926511693824.ingest.sentry.io
+DOMAIN-SUFFIX,pikpak.me
+DOMAIN-SUFFIX,mypikpak.net
+DOMAIN-SUFFIX,hub5pnc.sandai.net
+DOMAIN-SUFFIX,hubciddata.sandai.net
+DOMAIN-SUFFIX,hub5pr.v6.phub.sandai.net
+DOMAIN-SUFFIX,dlandroid.rcv.sandai.net
+DOMAIN-SUFFIX,hub5idx.v6.shub.sandai.net
+DOMAIN-SUFFIX,hub5pn.wap.sandai.net
+DOMAIN,dl-cdn.alpinelinux.org
+DOMAIN,cdimage.debian.org
+DOMAIN-SUFFIX,deb.debian.org
+DOMAIN,security.debian.org
+DOMAIN,files.pythonhosted.org

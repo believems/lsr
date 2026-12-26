@@ -1,11 +1,18 @@
 # ============================================================================
 # lsr 个人层声明（合成输入）——被 build-config.py 合成到上游 echs-top 模板上
-# 机制设计：MERGE-DESIGN.md（r3，已过两轮评审闭环）
+# 机制设计：MERGE-DESIGN.md（r3）＋ LOON-ALIGN-DESIGN.md（r4，已过评审闭环）
 # 合成产物：仓库根 mihomo.yaml（占位符形态，多端拉取后本地替换）
 #
 # 占位符（真值不入仓库，本地替换）：
 #   订阅链接1  → 你的机场订阅地址
 #   控制器密码  → ClashBarX/面板控制器 secret
+#
+# r4 合并单源架构（2026-12-26 BOSS 拍板）：
+#   自定义域已由 merge-upstream.py 并入上游品类成合成终版（自定义优先，rules/<品类>/）；
+#   规则行/造 provider 全部由基座模板承担，本 overlay 只负责：
+#   ① providers URL 改写（echs-top→lsr 合并产物，15 条）
+#   ② DNS 组合键 ai 移除（合并集 ai 由单条注入前置 rcode://success）
+#   ③ 分组注入（地区池不变）
 # ============================================================================
 
 # —— provider 体系：对上游模板形态声明（上游为 link1~link4 + area1/area2/download/use 四锚；
@@ -29,63 +36,44 @@ allow-lan: true
 authentication: ['mihomo:控制器密码']
 skip-auth-prefixes: [192.168.123.0/24, 127.0.0.1/8]
 
-# —— 规则集注入（六处联动 + 定位）——
+# —— 泛化文本替换（D8：任一条目未命中 fail loud）——
+# ① providers URL：echs-top mrs → lsr 合并产物（domain 10＋ip 5）
+text-replacements:
+  https://raw.githubusercontent.com/echs-top/proxy/main/mrs/domain/ads.mrs: 'https://raw.githubusercontent.com/believems/lsr/main/rules/ads/domain.mrs'
+  https://raw.githubusercontent.com/echs-top/proxy/main/mrs/domain/ai.mrs: 'https://raw.githubusercontent.com/believems/lsr/main/rules/ai/domain.mrs'
+  https://raw.githubusercontent.com/echs-top/proxy/main/mrs/domain/direct-lite.mrs: 'https://raw.githubusercontent.com/believems/lsr/main/rules/direct-lite/domain.mrs'
+  https://raw.githubusercontent.com/echs-top/proxy/main/mrs/domain/dnsmasq-china-lite.mrs: 'https://raw.githubusercontent.com/believems/lsr/main/rules/dnsmasq-china-lite/domain.mrs'
+  https://raw.githubusercontent.com/echs-top/proxy/main/mrs/domain/download.mrs: 'https://raw.githubusercontent.com/believems/lsr/main/rules/download/domain.mrs'
+  https://raw.githubusercontent.com/echs-top/proxy/main/mrs/domain/google.mrs: 'https://raw.githubusercontent.com/believems/lsr/main/rules/google/domain.mrs'
+  https://raw.githubusercontent.com/echs-top/proxy/main/mrs/domain/media.mrs: 'https://raw.githubusercontent.com/believems/lsr/main/rules/media/domain.mrs'
+  https://raw.githubusercontent.com/echs-top/proxy/main/mrs/domain/proxy-lite.mrs: 'https://raw.githubusercontent.com/believems/lsr/main/rules/proxy-lite/domain.mrs'
+  https://raw.githubusercontent.com/echs-top/proxy/main/mrs/domain/proxy@direct.mrs: 'https://raw.githubusercontent.com/believems/lsr/main/rules/proxy@direct/domain.mrs'
+  https://raw.githubusercontent.com/echs-top/proxy/main/mrs/domain/safe.mrs: 'https://raw.githubusercontent.com/believems/lsr/main/rules/safe/domain.mrs'
+  https://raw.githubusercontent.com/echs-top/proxy/main/mrs/ip/direct.mrs: 'https://raw.githubusercontent.com/believems/lsr/main/rules/direct/ipcidr.mrs'
+  https://raw.githubusercontent.com/echs-top/proxy/main/mrs/ip/google.mrs: 'https://raw.githubusercontent.com/believems/lsr/main/rules/google/ipcidr.mrs'
+  https://raw.githubusercontent.com/echs-top/proxy/main/mrs/ip/media.mrs: 'https://raw.githubusercontent.com/believems/lsr/main/rules/media/ipcidr.mrs'
+  https://raw.githubusercontent.com/echs-top/proxy/main/mrs/ip/safe.mrs: 'https://raw.githubusercontent.com/believems/lsr/main/rules/safe/ipcidr.mrs'
+  https://raw.githubusercontent.com/echs-top/proxy/main/mrs/ip/telegram.mrs: 'https://raw.githubusercontent.com/believems/lsr/main/rules/telegram/ipcidr.mrs'
+  # ② DNS 组合键 ai 移除（合并集 ai 由下方单条注入前置 rcode://success，组合键里 ai 成死条目）
+  'rule-set:ai,download,safe,google,media,proxy-lite': 'rule-set:download,safe,google,media,proxy-lite'
+
+# —— 规则集注入（r4：仅剩一条 DNS 前置；规则层/造 provider 由基座＋替换承担）——
 inject-rulesets:
-  # AI 增强层：规则层插在 ads 之前（免 REJECT），DNS 层 nameserver-policy 插在
-  # rule-set:ads 之前（免 NXDOMAIN——mihomo policy 按声明序 first-match-wins）。
-  # 两个通道都要前置，缺一不可。复用上游已有 sub-ai 组（MATCH,国外AI）。
-  - name: ai@custom
+  # 合并集 ai（自定义＋上游）DNS 前置：nameserver-policy rcode://success 插在 rule-set:ads
+  # 之前（免 NXDOMAIN——mihomo policy 按声明序 first-match-wins），AI 域不产生真实 DNS 查询。
+  # provider ai 模板已有（URL 已被 text-replacements 换成 lsr 合并产物）→ 注入器跳过造 provider；
+  # 规则行为空＝不动规则层（模板自带 SUB-RULE,(RULE-SET,ai),sub-ai 在 ads 之后，遥测冲突已在
+  # 合并时从 ads 剔除）。
+  - name: ai
     behavior: domain
     url: 'https://raw.githubusercontent.com/believems/lsr/main/rules/ai/domain.mrs'
-    insert-before: 'RULE-SET,ads,REJECT'
-    rules: ['SUB-RULE,(RULE-SET,ai@custom),sub-ai']
-    fake-ip: fake-ip
+    rules: []
     nameserver-policy: ['rcode://success']
     nameserver-policy-insert-before: 'rule-set:ads'
-    skip-domain: true
-
-  # 自定义拦截（lsr domains/block.txt）
-  - name: block@custom
-    behavior: domain
-    url: 'https://raw.githubusercontent.com/believems/lsr/main/rules/block/domain.mrs'
-    insert-after: 'RULE-SET,ads,REJECT'
-    rules: ['RULE-SET,block@custom,REJECT']
-    skip-domain: true
-
-  # 自定义直连（lsr domains/direct.txt；apex 修复后裸域真正生效）
-  - name: direct@custom
-    behavior: domain
-    url: 'https://raw.githubusercontent.com/believems/lsr/main/rules/direct/domain.mrs'
-    insert-after: 'RULE-SET,ads,REJECT'
-    rules: ['RULE-SET,direct@custom,直接连接']
-    fake-ip: real-ip
-    # inject 段不允许引用模板锚（段内独立 compose），direct-dns 锚值按上游模板行 72 展开
-    nameserver-policy: ['119.29.29.29#直接连接', '223.5.5.5#直接连接']
-    skip-domain: true
-
-  # 自定义代理（lsr domains/proxy.txt）
-  - name: proxy@custom
-    behavior: domain
-    url: 'https://raw.githubusercontent.com/believems/lsr/main/rules/proxy/domain.mrs'
-    insert-after: 'RULE-SET,ads,REJECT'
-    rules: ['SUB-RULE,(RULE-SET,proxy@custom),sub-custom-proxy']
-    sub-rules:
-      sub-custom-proxy: ['MATCH,代理连接']
-    fake-ip: fake-ip
-    nameserver-policy: ['rcode://success']
-    skip-domain: true
-
-  # IP 段直连（lsr direct.txt 的 CIDR 走 ipcidr 产物；no-resolve 置顶不依赖 DNS）
-  - name: direct-ip@custom
-    behavior: ipcidr
-    url: 'https://raw.githubusercontent.com/believems/lsr/main/rules/direct/ipcidr.mrs'
-    insert-at-top: true
-    rules: ['RULE-SET,direct-ip@custom,直接连接,no-resolve']
 
 # —— 分组注入（R8 r4：地区池选择——界面可快速切地区，池内同国自动倒换）——
 # 国外AI = select，选项＝各地区池（隐藏 fallback）。BOSS 在界面选地区＝ deliberate 手动；
 # 池内主备仅同国换 IP（不跨国）；守护仅在「所选地区全挂＋全局探测失败」极端时才可能跨区。
-# （r3 单池锁定不可切已按 BOSS 2026-12-26 拍板放宽为地区池选择。）
 inject-groups:
   - name: 国外AI
     definition: { name: 国外AI, type: select, proxies: [美国AI, 日本AI, 新加坡AI, 韩国AI, 台湾AI, 德国AI, 英国AI], icon: 'https://mihomo.echs.top/img/Painted/Fitness/Chat.png' }
