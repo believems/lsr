@@ -88,7 +88,7 @@ inject-rulesets:
 # （r3 单池锁定不可切已按 BOSS 2026-12-26 拍板放宽为地区池选择。）
 inject-groups:
   - name: 国外AI
-    definition: { name: 国外AI, type: select, proxies: [美国AI, 日本AI, 新加坡AI, 韩国AI, 香港AI, 台湾AI, 德国AI, 英国AI], icon: 'https://mihomo.echs.top/img/Painted/Fitness/Chat.png' }
+    definition: { name: 国外AI, type: select, proxies: [美国AI, 日本AI, 新加坡AI, 韩国AI, 台湾AI, 德国AI, 英国AI], icon: 'https://mihomo.echs.top/img/Painted/Fitness/Chat.png' }
   # 各地区池：inject 段不引模板锚，*fall 展开为显式字段；filter 与上游地区组同款
   - name: 美国AI
     definition: { name: 美国AI, type: fallback, empty-fallback: REJECT, hidden: true, use: [link1], filter: '(?i)🇺🇸|美国|\bUS\b|\bunitedstates\b|\bunited\s?states\b' }
@@ -98,8 +98,6 @@ inject-groups:
     definition: { name: 新加坡AI, type: fallback, empty-fallback: REJECT, hidden: true, use: [link1], filter: '(?i)🇸🇬|新加坡|狮城|\bSG\b|\bsingapore\b' }
   - name: 韩国AI
     definition: { name: 韩国AI, type: fallback, empty-fallback: REJECT, hidden: true, use: [link1], filter: '(?i)🇰🇷|韩国|\bKR\b|\bkorea\b' }
-  - name: 香港AI
-    definition: { name: 香港AI, type: fallback, empty-fallback: REJECT, hidden: true, use: [link1], filter: '(?i)🇭🇰|香港|\bHK\b|\bhongkong\b|\bhong\s?kong\b' }
   - name: 台湾AI
     definition: { name: 台湾AI, type: fallback, empty-fallback: REJECT, hidden: true, use: [link1], filter: '(?i)🇹🇼|台湾|\bTW\b|\btaiwan\b' }
   - name: 德国AI
