@@ -21,6 +21,9 @@ use: &use { use: [link1] }
 # —— 个人键（占位符，本地替换）——
 secret: '控制器密码'
 external-controller: 127.0.0.1:9090
+# 端口真源（平移自 BOSS 本机：混合端口 7890 局域网共享；mihomo 热重载不重建监听，
+# 端口必须在本体而非依赖 app 注入）
+mixed-port: 7890
 # 入站认证与局域网免认证（平移自 BOSS 本机 fork：混合端口认证＋局域网段免认证）
 authentication: ['mihomo:控制器密码']
 skip-auth-prefixes: [192.168.123.0/24, 127.0.0.1/8]
