@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 env:
-  MIHOMO_VERSION: 1.19.12  # Mihomo 版本
+  MIHOMO_VERSION: 1.19.34  # Mihomo 版本（与本机 ClashBarX 内核一致；1.19.12 对上游模板报 invalid mode）
   SING_BOX_VERSION: 1.12.13  # Sing-Box 版本
 
 jobs:
