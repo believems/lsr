@@ -222,3 +222,5 @@ proxy-groups:
   - {name: AI出口, type: fallback, empty-fallback: REJECT, hidden: true, use: [link1], filter: '(?i)美国|\bUS\b|\bunitedstates\b|\bunited\s?states\b'}
 secret: '控制器密码'
 external-controller: 127.0.0.1:9090
+authentication: ['mihomo:控制器密码']
+skip-auth-prefixes: [192.168.123.0/24, 127.0.0.1/8]
