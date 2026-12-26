@@ -1,13 +1,12 @@
 # NAME: proxy
 # AUTHOR: believems
 # TYPE: adblock
-# UPDATED: 2026-12-26 12:19:33 CST
-# TOTAL: 54
+# UPDATED: 2026-12-26 18:13:31 CST
+# TOTAL: 51
 ||6park.com^
 ||appraven.net^
 ||atom.io^
 ||brew.sh^
-||claude.ai^
 ||cool18.com^
 ||dependabot.com^
 ||ghcr.io^
@@ -26,7 +25,6 @@
 ||github.io^
 ||githubapp.com^
 ||githubassets.com^
-||githubcopilot.com^
 ||githubhackathon.com^
 ||githubnext.com^
 ||githubpreview.dev^
@@ -35,7 +33,6 @@
 ||githubusercontent.com^
 ||google.com^
 ||hkpic.net^
-||huggingface.co^
 ||imgur.com^
 ||imgurinc.com^
 ||kelee.one^

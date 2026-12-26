@@ -26,10 +26,11 @@
   3. Domain格式:
      - domain.yaml - Domain YAML格式
        - 仅包含域名，不包含IP地址
-       - 格式: payload: - '.example.com'
+       - 格式: payload: - '+.example.com'（+. 前缀 = 裸域与子域都匹配，
+         mihomo 的 '.example.com' 前缀只匹配子域不含裸域，不可用）
        - 包含文件头信息
      - domain.txt - Domain文本格式
-       - 仅包含域名，每行一个，格式: .example.com
+       - 仅包含域名，每行一个，格式: +.example.com
        - 包含文件头信息
   
   4. IPCIDR格式:
@@ -69,6 +70,7 @@ import datetime
 import logging
 import sys
 import json
+import ipaddress
 from pathlib import Path
 from typing import List, Set, Dict, Optional, Tuple, Iterator
 import os
@@ -209,6 +211,31 @@ def read_all_files(file_paths: List[str]) -> Dict[str, List[str]]:
     
     return results
 
+def normalize_cidr(text: str) -> Optional[str]:
+    """
+    规范化 IP 地址 / CIDR 写法，返回标准网络字符串
+
+    支持:
+        - 补齐缺失的低位八位组: 10.0.0/8 → 10.0.0.0/8
+        - 清理宿主机位: 192.168.1.5/24 → 192.168.1.0/24
+        - IPv4 / IPv6 地址与 CIDR（ipaddress 库权威判定）
+    """
+    candidate = text.strip()
+    try:
+        return str(ipaddress.ip_network(candidate, strict=False))
+    except ValueError:
+        pass
+    if '/' in candidate:
+        addr, _, prefix = candidate.partition('/')
+        parts = addr.split('.')
+        if 0 < len(parts) < 4 and all(p.isdigit() and p != '' for p in parts):
+            candidate = '.'.join(parts + ['0'] * (4 - len(parts))) + '/' + prefix
+            try:
+                return str(ipaddress.ip_network(candidate, strict=False))
+            except ValueError:
+                return None
+    return None
+
 def extract_domain(line: str) -> Optional[str]:
     """
     从规则行中提取域名或IP地址
@@ -230,13 +257,27 @@ def extract_domain(line: str) -> Optional[str]:
     line = line.strip()
     if not line or line.startswith('#'):
         return None
-    
+
+    # 含斜杠的行一律按 IP/CIDR 处理：规范化为标准网络写法（如 10.0.0/8 → 10.0.0.0/8），
+    # 解析失败的行告警后丢弃（原实现静默丢弃，排查困难）
+    if '/' in line:
+        normalized = normalize_cidr(line)
+        if normalized:
+            return normalized.lower()
+        logger.warning(f"无效的 IP/CIDR 行已跳过: {line}")
+        return None
+
     # 使用预编译的IP-CIDR正则表达式匹配IP地址或CIDR范围
-    # 支持IPv4格式: 127.0.0.1, 192.168.1.0/24
+    # 匹配格式: 127.0.0.1, 192.168.1.0/24
     # 支持IPv6格式: 2001:db8::, 2001:0db8:85a3:0000:0000:8a2e:0370:7334, ::1/128
     ip_cidr_match = IP_CIDR_PATTERN.match(line)
     if ip_cidr_match:
-        return ip_cidr_match.group(1).lower()
+        # 再过一次 ipaddress 校验并规范网络地址（清理宿主机位，如 192.168.1.5/24 → 192.168.1.0/24）
+        normalized = normalize_cidr(ip_cidr_match.group(1))
+        if normalized:
+            return normalized.lower()
+        logger.warning(f"无效的 IP/CIDR 行已跳过: {line}")
+        return None
     
     # 匹配各种规则格式的正则表达式
     patterns = [
@@ -385,24 +426,25 @@ def save_domains_to_files(domains: Set[str], output_path: Path, group_name: str)
     # 按类型分类域名并构建各种格式的规则列表
     domain_keyword_count = 0
     domain_suffix_count = 0
+    ip_count = 0
     classical_lines = []
     classical_yaml_lines = []
     domain_lines = []
     domain_yaml_lines = []
     ipcidr_lines = []
     ipcidr_yaml_lines = []
-    
+
     # 用于sing-box配置的分类（仅保留非空列表）
     singbox_rule = {}
-    
+
     for d in sorted_domains:
         is_ip_or_cidr = bool(IP_CIDR_PATTERN.match(d))
-        
+
         if is_ip_or_cidr:
             # IP地址或CIDR范围处理
             classical_lines.append(f"IP-CIDR,{d}")
             classical_yaml_lines.append(f"  - IP-CIDR,{d}")
-            domain_suffix_count += 1
+            ip_count += 1
             ipcidr_lines.append(d)
             ipcidr_yaml_lines.append(f"  - '{d}'")
             
@@ -414,8 +456,10 @@ def save_domains_to_files(domains: Set[str], output_path: Path, group_name: str)
             # 包含点号的是完整域名，使用DOMAIN-SUFFIX
             classical_lines.append(f"DOMAIN-SUFFIX,{d}")
             classical_yaml_lines.append(f"  - DOMAIN-SUFFIX,{d}")
-            domain_lines.append(f".{d}")
-            domain_yaml_lines.append(f"  - '.{d}'")
+            # mihomo domain 规则集语义：'.d' 仅匹配子域不含裸域（源码 Foreach 注释明示），
+            # '+.d' 才同时插入裸域与子域（等价 DOMAIN-SUFFIX）——裸域漏匹配是历史缺陷，修复为此
+            domain_lines.append(f"+.{d}")
+            domain_yaml_lines.append(f"  - '+.{d}'")
             domain_suffix_count += 1
             
             # 动态添加到sing-box配置
@@ -426,6 +470,9 @@ def save_domains_to_files(domains: Set[str], output_path: Path, group_name: str)
             # 不包含点号的是关键词，使用DOMAIN-KEYWORD
             classical_lines.append(f"DOMAIN-KEYWORD,{d}")
             classical_yaml_lines.append(f"  - DOMAIN-KEYWORD,{d}")
+            # domain 规则集表达不了关键词语义：裸词只会精确匹配同名裸主机名（等于无效条目），
+            # 关键词语义只在 classical / adblock / sing-box 产物里生效
+            logger.warning(f"关键词条目 '{d}' 在 domain 规则集中无效（仅精确匹配裸主机名），classical 格式才生效")
             domain_lines.append(d)
             domain_yaml_lines.append(f"  - '{d}'")
             domain_keyword_count += 1
@@ -435,7 +482,9 @@ def save_domains_to_files(domains: Set[str], output_path: Path, group_name: str)
                 singbox_rule["domain_keyword"] = []
             singbox_rule["domain_keyword"].append(d)
     
-    total_count = domain_keyword_count + domain_suffix_count
+    # classical 含 IP 条目，domain 不含（IP 只进 ipcidr 产物）；两者头部分别计数，避免 TOTAL 虚高
+    classical_total = domain_keyword_count + domain_suffix_count + ip_count
+    domain_total = domain_keyword_count + domain_suffix_count
     
     # 保存AdBlock格式
     adblock_content = '\n'.join(generate_header(group_name, "adblock", current_time, len(sorted_domains))) + '\n'
@@ -444,7 +493,7 @@ def save_domains_to_files(domains: Set[str], output_path: Path, group_name: str)
     logger.info(f"保存AdBlock: {group_dir / 'adblock.txt'} ({len(sorted_domains)}域名)")
     
     # 保存Classical格式
-    classical_header = '\n'.join(generate_header(group_name, "classical", current_time, total_count,
+    classical_header = '\n'.join(generate_header(group_name, "classical", current_time, classical_total,
                                                 domain_keyword_count, domain_suffix_count)) + '\n'
     
     # Classical YAML
@@ -458,7 +507,7 @@ def save_domains_to_files(domains: Set[str], output_path: Path, group_name: str)
     logger.info(f"保存Classical TXT: {group_dir / 'classical.txt'} ({len(sorted_domains)}域名)")
     
     # 保存Domain格式
-    domain_header = '\n'.join(generate_header(group_name, "domain", current_time, total_count)) + '\n'
+    domain_header = '\n'.join(generate_header(group_name, "domain", current_time, domain_total)) + '\n'
     
     # Domain YAML
     domain_yaml_content = domain_header + "payload:\n" + '\n'.join(domain_yaml_lines)

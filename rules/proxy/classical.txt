@@ -1,15 +1,14 @@
 # NAME: proxy
 # AUTHOR: believems
 # TYPE: classical
-# UPDATED: 2026-12-26 12:19:33 CST
+# UPDATED: 2026-12-26 18:13:31 CST
 # DOMAIN-KEYWORD: 1
-# DOMAIN-SUFFIX: 53
-# TOTAL: 54
+# DOMAIN-SUFFIX: 50
+# TOTAL: 51
 DOMAIN-SUFFIX,6park.com
 DOMAIN-SUFFIX,appraven.net
 DOMAIN-SUFFIX,atom.io
 DOMAIN-SUFFIX,brew.sh
-DOMAIN-SUFFIX,claude.ai
 DOMAIN-SUFFIX,cool18.com
 DOMAIN-SUFFIX,dependabot.com
 DOMAIN-SUFFIX,ghcr.io
@@ -28,7 +27,6 @@ DOMAIN-SUFFIX,github.dev
 DOMAIN-SUFFIX,github.io
 DOMAIN-SUFFIX,githubapp.com
 DOMAIN-SUFFIX,githubassets.com
-DOMAIN-SUFFIX,githubcopilot.com
 DOMAIN-SUFFIX,githubhackathon.com
 DOMAIN-SUFFIX,githubnext.com
 DOMAIN-SUFFIX,githubpreview.dev
@@ -37,7 +35,6 @@ DOMAIN-SUFFIX,githubuniverse.com
 DOMAIN-SUFFIX,githubusercontent.com
 DOMAIN-SUFFIX,google.com
 DOMAIN-SUFFIX,hkpic.net
-DOMAIN-SUFFIX,huggingface.co
 DOMAIN-SUFFIX,imgur.com
 DOMAIN-SUFFIX,imgurinc.com
 DOMAIN-SUFFIX,kelee.one

@@ -71,7 +71,28 @@ MRS 和 SRS 文件是通过 GitHub Actions 自动生成的，生成流程如下�
 python converter.py
 ```
 
+## 合成配置（多端使用）
+
+CI 会在规则产物之外，用 `build-config.py` 把上游模板与本仓库个人层（`overlay/overlay.yaml` + 规则集）合成为根目录 `mihomo.yaml`，提交到 main。机制设计见 `MERGE-DESIGN.md`（已过两轮评审闭环）。
+
+产物内含两处占位符（真实值不入仓库），使用前本地替换：
+
+| 占位符 | 替换为 |
+|--------|--------|
+| `订阅链接1` | 你的机场订阅地址（Clash 格式） |
+| `控制器密码` | 面板/控制器 secret（如 ClashBarX 使用） |
+
+```bash
+# 本地合成（可选，CI 每天自动合成）
+python3 build-config.py
+# 本地替换占位符后即可投喂 mihomo 系客户端（Mac ClashBarX 等）
+```
+
+- 换 AI 出口地区：改 `overlay/overlay.yaml` 里「AI出口」组的 `filter` 一行，重新合成。
+- iOS Loon 不吃 mihomo 配置：引用 `rules/ai/classical.txt` 等列表产物挂规则集。
+- 自定义域名单：`domains/{ai,proxy,direct,block}.txt`，converter 自动生成多格式规则。
+
 ## 更新频率
 
 - 代码更新时自动触发
-- 每天 UTC 00:00 自动更新
+- 每天 UTC 00:00 自动更新（上游模板与规则集更新自动吸收）

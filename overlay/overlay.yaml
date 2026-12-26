@@ -1,0 +1,87 @@
+# ============================================================================
+# lsr 个人层声明（合成输入）——被 build-config.py 合成到上游 echs-top 模板上
+# 机制设计：MERGE-DESIGN.md（r3，已过两轮评审闭环）
+# 合成产物：仓库根 mihomo.yaml（占位符形态，多端拉取后本地替换）
+#
+# 占位符（真值不入仓库，本地替换）：
+#   订阅链接1  → 你的机场订阅地址
+#   控制器密码  → ClashBarX/面板控制器 secret
+# ============================================================================
+
+# —— provider 体系：对上游模板形态声明（上游为 link1~link4 + area1/area2/download/use 四锚；
+#    BOSS 只有一个订阅链接，收敛为单 provider 并把四个锚全部显式覆写重定义，
+#    模板 20+ 组的 <<: *area1 / <<: *area2 引用全部落回 link1，无悬空）——
+proxy-providers:
+  link1: { <<: *providers, url: '订阅链接1', path: ./providers/link1.yaml }
+area1: &area1 { use: [link1] }
+area2: &area2 { use: [link1] }
+download: &download { use: [link1] }
+use: &use { use: [link1] }
+
+# —— 个人键（占位符，本地替换）——
+secret: '控制器密码'
+external-controller: 127.0.0.1:9090
+
+# —— 规则集注入（六处联动 + 定位）——
+inject-rulesets:
+  # AI 增强层：规则层插在 ads 之前（免 REJECT），DNS 层 nameserver-policy 插在
+  # rule-set:ads 之前（免 NXDOMAIN——mihomo policy 按声明序 first-match-wins）。
+  # 两个通道都要前置，缺一不可。复用上游已有 sub-ai 组（MATCH,国外AI）。
+  - name: ai@custom
+    behavior: domain
+    url: 'https://raw.githubusercontent.com/believems/lsr/main/rules/ai/domain.mrs'
+    insert-before: 'RULE-SET,ads,REJECT'
+    rules: ['SUB-RULE,(RULE-SET,ai@custom),sub-ai']
+    fake-ip: fake-ip
+    nameserver-policy: ['rcode://success']
+    nameserver-policy-insert-before: 'rule-set:ads'
+    skip-domain: true
+
+  # 自定义拦截（lsr domains/block.txt）
+  - name: block@custom
+    behavior: domain
+    url: 'https://raw.githubusercontent.com/believems/lsr/main/rules/block/domain.mrs'
+    insert-after: 'RULE-SET,ads,REJECT'
+    rules: ['RULE-SET,block@custom,REJECT']
+    skip-domain: true
+
+  # 自定义直连（lsr domains/direct.txt；apex 修复后裸域真正生效）
+  - name: direct@custom
+    behavior: domain
+    url: 'https://raw.githubusercontent.com/believems/lsr/main/rules/direct/domain.mrs'
+    insert-after: 'RULE-SET,ads,REJECT'
+    rules: ['RULE-SET,direct@custom,直接连接']
+    fake-ip: real-ip
+    # inject 段不允许引用模板锚（段内独立 compose），direct-dns 锚值按上游模板行 72 展开
+    nameserver-policy: ['119.29.29.29#直接连接', '223.5.5.5#直接连接']
+    skip-domain: true
+
+  # 自定义代理（lsr domains/proxy.txt）
+  - name: proxy@custom
+    behavior: domain
+    url: 'https://raw.githubusercontent.com/believems/lsr/main/rules/proxy/domain.mrs'
+    insert-after: 'RULE-SET,ads,REJECT'
+    rules: ['SUB-RULE,(RULE-SET,proxy@custom),sub-custom-proxy']
+    sub-rules:
+      sub-custom-proxy: ['MATCH,代理连接']
+    fake-ip: fake-ip
+    nameserver-policy: ['rcode://success']
+    skip-domain: true
+
+  # IP 段直连（lsr direct.txt 的 CIDR 走 ipcidr 产物；no-resolve 置顶不依赖 DNS）
+  - name: direct-ip@custom
+    behavior: ipcidr
+    url: 'https://raw.githubusercontent.com/believems/lsr/main/rules/direct/ipcidr.mrs'
+    insert-at-top: true
+    rules: ['RULE-SET,direct-ip@custom,直接连接,no-resolve']
+
+# —— 分组注入（R8：AI 出口锁定在 BOSS 设置的那个组/地区）——
+# 国外AI 唯一选项收窄为「AI出口」池 → 守护在组内无其他候选可切，永不跨组跨国家跳；
+# 池为 fallback（守护遍历本就过滤非 selector 类型），池内主备仅同地区换 IP。
+# 换地区：只改下面 filter 一行（如 日本：'(?i)🇯🇵|日本|\bJP\b|\bjapan\b'），重新合成。
+inject-groups:
+  - name: 国外AI
+    definition: { name: 国外AI, type: select, proxies: [AI出口], icon: 'https://mihomo.echs.top/img/Painted/Fitness/Chat.png' }
+  - name: AI出口
+    # inject 段不允许引用模板锚（同 inject-rulesets 约束），*fall 按上游模板行 176 展开为显式字段
+    definition: { name: AI出口, type: fallback, empty-fallback: REJECT, hidden: true, use: [link1], filter: '(?i)美国|\bUS\b|\bunitedstates\b|\bunited\s?states\b' }

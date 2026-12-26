@@ -26,7 +26,6 @@ github.dev
 github.io
 githubapp.com
 githubassets.com
-githubcopilot.com
 githubhackathon.com
 githubnext.com
 githubpreview.dev
@@ -50,6 +49,4 @@ brew.sh
 appraven.net
 google.com
 linux.do
-huggingface.co
-claude.ai
 ghcr.io

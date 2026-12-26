@@ -95,6 +95,18 @@ jobs:
             fi
           done
 
+      - name: Compose final config (build-config)
+        run: |
+          python build-config.py
+          # 占位符不是合法 URL/值，mihomo -t 前替换为 dummy（产物本身保留占位符字面量）
+          python - <<'PY'
+          from pathlib import Path
+          t = Path('mihomo.yaml').read_text(encoding='utf-8')
+          t = t.replace('订阅链接1', 'https://example.com/sub').replace('控制器密码', 'test-secret')
+          Path('/tmp/ci-check.yaml').write_text(t, encoding='utf-8')
+          PY
+          ./mihomo -t -f /tmp/ci-check.yaml -d /tmp/mihomo-check
+
       - name: Clean up Mihomo, Sing-box
         run: |
           rm -rf mihomo*
@@ -149,7 +161,7 @@ jobs:
         run: |
           git config user.name "GitHub Actions Bot"
           git config user.email "actions@github.com"
-          git add rules/*/*
+          git add mihomo.yaml rules/*/*
           if git diff --staged --quiet; then
             echo "没有文件变更，无需提交"
           else

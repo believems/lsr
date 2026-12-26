@@ -1,14 +1,14 @@
 # NAME: direct
 # AUTHOR: believems
 # TYPE: domain
-# UPDATED: 2026-12-26 12:19:33 CST
-# TOTAL: 11
+# UPDATED: 2026-12-26 18:13:31 CST
+# TOTAL: 8
 payload:
-  - '.bigmodel.cn'
+  - '+.bigmodel.cn'
   - 'cnpc'
-  - '.cnpc.com.cn'
-  - '.klszkj.com'
-  - '.ledupeiyou.com'
+  - '+.cnpc.com.cn'
+  - '+.klszkj.com'
+  - '+.ledupeiyou.com'
   - 'petrochina'
-  - '.vdyoo.com'
-  - '.z.ai'
+  - '+.vdyoo.com'
+  - '+.z.ai'
