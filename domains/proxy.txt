@@ -50,3 +50,10 @@ appraven.net
 google.com
 linux.do
 ghcr.io
+
+# Cloudflare 验证基建：上游 echs-top 误归 proxy@direct（直连），受保护站点走代理时
+# 验证脚本/STUN 从国内 IP 出去与页面国外 IP 错配 → Turnstile 死循环。拔出走代理（同 cloudflare.com 出口）。
+challenges.cloudflare.com
+stun.cloudflare.com
+a.nel.cloudflare.com
+static.cloudflareinsights.com
