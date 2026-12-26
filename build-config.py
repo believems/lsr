@@ -465,19 +465,24 @@ def validate(joined: str, overlay_rulesets: list, overlay_groups: list) -> None:
         if placeholder not in joined:
             raise SystemExit(f"占位符缺失: {placeholder!r} 应以字面量形态保留在产物中")
 
-    # 6) V7 出口锁定静态断言
-    ai_group = next((g for g in doc.get("proxy-groups") or [] if g.get("name") == "国外AI"), None)
-    ai_exit = next((g for g in doc.get("proxy-groups") or [] if g.get("name") == "AI出口"), None)
-    if not ai_group or ai_group.get("proxies") != ["AI出口"]:
-        raise SystemExit(f"V7 失败: 国外AI 组 proxies 必须恰为 [AI出口]（现: {ai_group and ai_group.get('proxies')}）")
-    if not ai_exit or ai_exit.get("type") != "fallback" or not ai_exit.get("hidden"):
-        raise SystemExit(f"V7 失败: AI出口 组必须为 hidden fallback（现: {ai_exit}）")
-    if not (ai_exit.get("use") or ai_exit.get("proxies")):
-        raise SystemExit("V7 失败: AI出口 组节点来源（use/proxies）为空——组恒空将导致 AI 全断（复验 C1/I2）")
-    expected_filter = next(
-        (spec.get("definition", {}).get("filter") for spec in overlay_groups if spec.get("name") == "AI出口"), None)
-    if expected_filter and ai_exit.get("filter") != expected_filter:
-        raise SystemExit("V7 失败: AI出口 filter 与 overlay 声明不一致")
+    # 6) V7 地区池静态断言（r4）：国外AI=select 且选项恰为 overlay 声明的地区池；
+    #    每个池为 hidden fallback、节点来源非空、filter 与 overlay 一致（复验 C1/I2 防恒空断流）
+    groups_by_name = {g.get("name"): g for g in doc.get("proxy-groups") or []}
+    ai_group = groups_by_name.get("国外AI")
+    pool_specs = [s for s in overlay_groups if (s.get("definition") or {}).get("type") == "fallback"]
+    pool_names = [s.get("name") for s in pool_specs]
+    if not ai_group or ai_group.get("type") != "select" or ai_group.get("proxies") != pool_names:
+        raise SystemExit(f"V7 失败: 国外AI 须为 select 且选项恰为地区池 {pool_names}（现: {ai_group and ai_group.get('proxies')}）")
+    for spec in pool_specs:
+        name = spec.get("name")
+        g = groups_by_name.get(name)
+        d = spec.get("definition") or {}
+        if not g or g.get("type") != "fallback" or not g.get("hidden"):
+            raise SystemExit(f"V7 失败: 地区池 {name} 须为 hidden fallback（现: {g}）")
+        if not (g.get("use") or g.get("proxies")):
+            raise SystemExit(f"V7 失败: 地区池 {name} 节点来源（use/proxies）为空——组恒空将断流")
+        if d.get("filter") and g.get("filter") != d.get("filter"):
+            raise SystemExit(f"V7 失败: 地区池 {name} filter 与 overlay 声明不一致")
 
     # inject-rulesets 全量存在性（防部分注入）
     for injection in overlay_rulesets:

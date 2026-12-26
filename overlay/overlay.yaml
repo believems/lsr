@@ -82,13 +82,27 @@ inject-rulesets:
     insert-at-top: true
     rules: ['RULE-SET,direct-ip@custom,直接连接,no-resolve']
 
-# —— 分组注入（R8：AI 出口锁定在 BOSS 设置的那个组/地区）——
-# 国外AI 唯一选项收窄为「AI出口」池 → 守护在组内无其他候选可切，永不跨组跨国家跳；
-# 池为 fallback（守护遍历本就过滤非 selector 类型），池内主备仅同地区换 IP。
-# 换地区：只改下面 filter 一行（如 日本：'(?i)🇯🇵|日本|\bJP\b|\bjapan\b'），重新合成。
+# —— 分组注入（R8 r4：地区池选择——界面可快速切地区，池内同国自动倒换）——
+# 国外AI = select，选项＝各地区池（隐藏 fallback）。BOSS 在界面选地区＝ deliberate 手动；
+# 池内主备仅同国换 IP（不跨国）；守护仅在「所选地区全挂＋全局探测失败」极端时才可能跨区。
+# （r3 单池锁定不可切已按 BOSS 2026-12-26 拍板放宽为地区池选择。）
 inject-groups:
   - name: 国外AI
-    definition: { name: 国外AI, type: select, proxies: [AI出口], icon: 'https://mihomo.echs.top/img/Painted/Fitness/Chat.png' }
-  - name: AI出口
-    # inject 段不允许引用模板锚（同 inject-rulesets 约束），*fall 按上游模板行 176 展开为显式字段
-    definition: { name: AI出口, type: fallback, empty-fallback: REJECT, hidden: true, use: [link1], filter: '(?i)美国|\bUS\b|\bunitedstates\b|\bunited\s?states\b' }
+    definition: { name: 国外AI, type: select, proxies: [美国AI, 日本AI, 新加坡AI, 韩国AI, 香港AI, 台湾AI, 德国AI, 英国AI], icon: 'https://mihomo.echs.top/img/Painted/Fitness/Chat.png' }
+  # 各地区池：inject 段不引模板锚，*fall 展开为显式字段；filter 与上游地区组同款
+  - name: 美国AI
+    definition: { name: 美国AI, type: fallback, empty-fallback: REJECT, hidden: true, use: [link1], filter: '(?i)🇺🇸|美国|\bUS\b|\bunitedstates\b|\bunited\s?states\b' }
+  - name: 日本AI
+    definition: { name: 日本AI, type: fallback, empty-fallback: REJECT, hidden: true, use: [link1], filter: '(?i)🇯🇵|日本|\bJP\b|\bjapan\b' }
+  - name: 新加坡AI
+    definition: { name: 新加坡AI, type: fallback, empty-fallback: REJECT, hidden: true, use: [link1], filter: '(?i)🇸🇬|新加坡|狮城|\bSG\b|\bsingapore\b' }
+  - name: 韩国AI
+    definition: { name: 韩国AI, type: fallback, empty-fallback: REJECT, hidden: true, use: [link1], filter: '(?i)🇰🇷|韩国|\bKR\b|\bkorea\b' }
+  - name: 香港AI
+    definition: { name: 香港AI, type: fallback, empty-fallback: REJECT, hidden: true, use: [link1], filter: '(?i)🇭🇰|香港|\bHK\b|\bhongkong\b|\bhong\s?kong\b' }
+  - name: 台湾AI
+    definition: { name: 台湾AI, type: fallback, empty-fallback: REJECT, hidden: true, use: [link1], filter: '(?i)🇹🇼|台湾|\bTW\b|\btaiwan\b' }
+  - name: 德国AI
+    definition: { name: 德国AI, type: fallback, empty-fallback: REJECT, hidden: true, use: [link1], filter: '(?i)🇩🇪|德国|\bDE\b|\bgermany\b' }
+  - name: 英国AI
+    definition: { name: 英国AI, type: fallback, empty-fallback: REJECT, hidden: true, use: [link1], filter: '(?i)🇬🇧|英国|\bUK\b|\bGB\b|\bunitedkingdom\b|\bunited\s?kingdom\b' }

@@ -1,8 +1,8 @@
 # lsr 个人层与上游基座合成机制设计（国外 AI 防风控统一出口）
 
-版本：r3（r1 评审 REJECT 15 条全处置→r2 复验 REJECT 2 Critical＋2 Important＋2 Minor 全处置；R8 口径经 BOSS 纠正为「锁定设置的那个组」）
+版本：r4（r3 二轮复验 APPROVE 后，BOSS 发现单池锁定丢失界面切换→拍板放宽为「地区池选择」；R8/V7/§3.2/§3.6 同步修订，新增 V8）
 日期：2026-12-26
-状态：复验二轮修订完毕，待复验确认
+状态：r4 已实施并本机验证（地区池 select，界面可切地区）
 
 ## 1. 需求基准
 
@@ -15,7 +15,7 @@
 | R5 | 上游基座自动跟随，个人层不漂移（「在上游基础上加自己的」） | BOSS 2026-12-26 |
 | R6 | 机场订阅 URL 不入 public 仓库 | BOSS 拍板 D4 |
 | R7 | 国内服务不进 AI 层（z.ai 等国内直连使用；DeepSeek 同属国内服务一并适用） | BOSS 2026-12-26 |
-| R8 | AI 出口锁定在 BOSS **设置的那个组/地区**内，不跨组跨国家跳变（BOSS 选美国就锁美国面，改选日本就锁日本面；地区由 BOSS 在 overlay 指定，改地区＝改一行） | BOSS 2026-12-26（「怕选了美国跳到新加坡」→「不是锁死美国，是我设置了那个组就在哪个组里」） |
+| R8 | AI 出口**地区池选择**（r4）：国外AI=select，选项＝各地区隐藏 fallback 池，界面可快速切地区；池内同国自动倒换不跨国；守护仅在「所选地区全挂＋全局探测失败」极端时才可能跨区。手动选地区＝BOSS deliberate | BOSS 2026-12-26（先「怕跳新加坡」→r3 单池锁定→发现界面不可切→拍板放宽为地区池选择） |
 | D1 | 第三方共享域：遥测域收进 AI 前置层，支付/登录域（stripe/auth0/paypal）不收 | BOSS 拍板 |
 | D2 | claude.ai 从 proxy.txt 迁入 AI 前置层（出口统一国外AI） | BOSS 拍板 |
 
@@ -121,21 +121,18 @@ inject-rulesets:
     insert-at-top: true
     rules: ['RULE-SET,direct-ip@custom,直接连接,no-resolve']
 
-# —— 分组注入（R8：AI 出口锁定在 BOSS 设置的那个组/地区）——
+# —— 分组注入（R8 r4：地区池选择，界面可快速切地区）——
+# 国外AI = select，选项＝各地区隐藏 fallback 池（美国AI/日本AI/新加坡AI/韩国AI/
+# 香港AI/台湾AI/德国AI/英国AI，完整定义见 overlay/overlay.yaml）。
+# BOSS 在界面选地区＝deliberate 手动；池内主备仅同国换 IP（不跨国）；
+# 守护仅在「所选地区全挂＋全局探测失败」极端时才可能跨区（r3 单池不可切已按 BOSS 拍板放宽）。
+# inject 段不引模板锚，*fall 展开为显式字段；filter 与上游地区组同款。示例：
 inject-groups:
-  # 国外AI 原位替换：唯一选项收窄为「AI出口」池——守护恢复遍历 selector 组时，
-  # 组内没有其他候选可切（AppViewModel+ProxyGuard.swift 组内 bestUsableOption
-  # 只在组内挑），永不跨组/跨国家跳。
-  # BOSS 想换地区：只改下面「AI出口」池的 filter 一行（美国正则→日本正例……），
-  # 重新合成即可；机制锁的永远是「BOSS 设置的那个面」，不硬编码任何国家。
   - name: 国外AI
-    definition: { name: 国外AI, type: select, proxies: [AI出口], icon: 'https://mihomo.echs.top/img/Painted/Fitness/Chat.png' }
-  # 新增隐藏 fallback 池：filter 由 BOSS 指定（当前＝美国，对应 BOSS 现选「美国|故障转移」）；
-  # 池内主备切换仅同地区换 IP（风控权重低）。
-  # inject 段不允许引用模板锚（段内独立 compose，与 inject-rulesets 同约束），
-  # *fall 按上游模板行 176 展开为显式字段：
-  - name: AI出口
-    definition: { name: AI出口, type: fallback, empty-fallback: REJECT, hidden: true, use: [link1], filter: '(?i)美国|\bUS\b|\bunitedstates\b|\bunited\s?states\b' }
+    definition: { name: 国外AI, type: select, proxies: [美国AI, 日本AI, 新加坡AI, 韩国AI, 香港AI, 台湾AI, 德国AI, 英国AI], icon: 'https://mihomo.echs.top/img/Painted/Fitness/Chat.png' }
+  - name: 美国AI
+    definition: { name: 美国AI, type: fallback, empty-fallback: REJECT, hidden: true, use: [link1], filter: '(?i)🇺🇸|美国|\bUS\b|\bunitedstates\b|\bunited\s?states\b' }
+  # …其余地区池同构（日本/新加坡/韩国/香港/台湾/德国/英国），见 overlay
 ```
 
 规则定位语义（合成脚本实现，均按规则行原文锚定，找不到锚即合成失败）：
@@ -263,14 +260,12 @@ hf.co
 
 失败即 CI 红、不提交（不产坏产物）。
 
-### 3.6 出口锁定＋切换面收窄（overlay 组注入，R8）
+### 3.6 地区池选择＋同国倒换（overlay 组注入，R8 r4）
 
-- overlay `inject-groups` 已把国外AI 组收窄为唯一选项「AI出口」（隐藏 fallback 池，filter＝**BOSS 在 overlay 指定的地区正则**，当前值＝美国，对应 BOSS 现选「美国|故障转移」）——三重锁死：
-  1. 守护恢复在 selector 组内挑最快可用（AppViewModel+ProxyGuard.swift），组内无其他候选可切 → **永不跨组/跨国家跳**；
-  2. fallback 池内部主备切换仅在 BOSS 所选地区的节点间（同地区换 IP，风控权重远低于跨国家跳）；
-  3. 池为 fallback 类型，守护遍历本就过滤掉 selector 之外类型，双保险。
-- **换地区＝改 overlay 一行**（「AI出口」池的 filter 正则，美国→日本/新加坡……），重新合成即可；机制锁的永远是「BOSS 设置的那个面」，不硬编码任何国家（BOSS 2026-12-26 纠正口径）。
-- 代价如实：所选地区节点全挂时国外AI 断着（不跳别国保可用）；订阅自愈＋桌面通知兜底恢复该地区面。**BOSS 已拍板锁死语义（2026-12-26）**——风控优先于可用，不加非所选地区备选。
+- overlay `inject-groups`：国外AI＝select，选项＝8 个地区隐藏 fallback 池（美国/日本/新加坡/韩国/香港/台湾/德国/英国 AI）。**界面可快速切地区**（BOSS deliberate 手动），恢复 r3 单池锁定丢失的切换能力（BOSS 2026-12-26 拍板放宽）。
+- 同国倒换：每个池为 fallback＋地区 filter，池内主备仅在同国节点间换 IP（风控权重远低于跨国家跳）；池为 fallback 类型，mihomo 不会跨池自动跳。
+- 守护残留守恒：守护遍历 selector 组（含国外AI），仅当「所选地区池全挂＋全局探测失败」时才可能在国外AI 内跨地区池切换——极端罕见场景，如实呈报；正常使用（所选地区有活节点）守护不动。
+- 换地区＝界面直接选（无需改配置）；增删地区池＝改 overlay inject-groups 重合成。
 - 出口 IP 信誉（机场共享 IP）规则侧无解，属选节点范畴，如实呈报。
 
 ## 4. 验收口径（可执行，逐条对应）
@@ -288,7 +283,8 @@ hf.co
 - **V4 CI**：lsr CI 全绿且绿内含 `mihomo -t` 步（评审 P1-6），产物 `mihomo.yaml` 已提交且 raw URL 可拉取。
 - **V5 本机切换后**：`/rules` 断言新序；`/connections` 抽验 chatgpt.com 链路=国外AI；拉取 `/proxies` 核对「AI出口」池内节点名单全部属目标地区（复验 N1）；BOSS 真机验收。
 - **V6 泄密防线**：产物与仓库全文 grep `jfdddy`＝0 命中；`secret: '控制器密码'` 为占位符字面量；`url: '订阅链接1'` 占位符字面量仍在产物中（评审 P2-2）。
-- **V7 出口锁定静态断言（R8）**：产物中「国外AI」组 `proxies` 恰为单一选项 `AI出口`（不含任何地区组/裸节点/下载轮询等上游原选项）；「AI出口」组 type=fallback、hidden=true、filter 与 overlay 声明一致、**`use` 或 `proxies` 字段存在且非空**（复验 I2：缺节点来源时组为空、empty-fallback: REJECT 会让 AI 全断，且 mihomo -t 与 CI 均不拦截，必须在静态断言兜住）。
+- **V7 地区池静态断言（R8 r4）**：产物中「国外AI」type=select 且 `proxies` 恰为 overlay 声明的地区池列表（不含裸节点/下载轮询等上游原选项）；每个地区池 type=fallback、hidden=true、filter 与 overlay 一致、**`use`/`proxies` 非空**（复验 I2：缺节点来源组恒空＋empty-fallback: REJECT 会断流，mihomo -t 与 CI 不拦，须静态断言兜住）。
+- **V8 界面切换实测（r4）**：本机 `/proxies/国外AI` 的 `all`＝8 地区池；面板可手动选地区；选美国后 chatgpt.com 链路出口节点属美国面。
 
 ## 5. 风险与边界
 
