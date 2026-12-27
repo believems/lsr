@@ -1,8 +1,8 @@
 # NAME: ads
 # AUTHOR: believems
 # TYPE: domain
-# UPDATED: 2026-12-26 23:40:17 CST
-# TOTAL: 12230
+# UPDATED: 2026-12-27 11:58:33 CST
+# TOTAL: 12228
 payload:
   - '+.dc-dragate-cn.heytapmobi.com'
   - '+.audio.ad'
@@ -1119,6 +1119,7 @@ payload:
   - '+.online.sh.cn'
   - '+.api.shanghailingye.cn'
   - 'bid.shanghailingye.cn'
+  - 'sdk-adx.shanghailingye.cn'
   - '+.shanhutech.cn'
   - 'shihuo.log.shihuocdn.cn'
   - 'shihuo-new.log.shihuocdn.cn'
@@ -1130,6 +1131,7 @@ payload:
   - '+.shuzilm.cn'
   - 'adservice.sigmob.cn'
   - 'dc.sigmob.cn'
+  - 'tm.sigmob.cn'
   - '+.siguatv.cn'
   - '+.adblock.sina.cn'
   - '+.ad.cj.sina.cn'
@@ -2126,6 +2128,7 @@ payload:
   - '+.66l11y82dn.com'
   - '+.sdk-track.66mobi.com'
   - '+.bj.ad.track.66mobi.com'
+  - 'tstatic.66mobi.com'
   - '+.6711.com'
   - '+.kl.67it.com'
   - '+.67qlvj0jcj.com'
@@ -6088,6 +6091,7 @@ payload:
   - '+.log-sdk.ksapisrv.com'
   - '+.multi-az-ulog.ksapisrv.com'
   - '+.ulog.ksapisrv.com'
+  - 'ulog-sdk.ksapisrv.com'
   - '+.ulogjs.ksapisrv.com'
   - '+.ulogs1.ksapisrv.com'
   - '+.ulogs2.ksapisrv.com'
@@ -6963,6 +6967,7 @@ payload:
   - '+.nb4ds7c13d.com'
   - '+.nb5a7g5r1.com'
   - '+.nbwsj9gnd.com'
+  - 'ad.nbxskeji.com'
   - '+.ncaudienceexchange.com'
   - '+.ncb6t8bn4.com'
   - '+.ncnwmwomz.com'
@@ -7367,16 +7372,7 @@ payload:
   - '+.permutive.com'
   - '+.personagraph.com'
   - '+.pfk94y5ke.com'
-  - 'pglstatp-toutiao.com'
-  - 'lf3-ad-union-sdk.pglstatp-toutiao.com'
-  - 'lf6-ad-union-sdk.pglstatp-toutiao.com'
-  - 'p1-be-pack-sign.pglstatp-toutiao.com'
-  - 'p2-be-pack-sign.pglstatp-toutiao.com'
-  - 'p3-be-pack-sign.pglstatp-toutiao.com'
-  - 'p4-be-pack-sign.pglstatp-toutiao.com'
-  - 'p5-be-pack-sign.pglstatp-toutiao.com'
-  - 'p6-be-pack-sign.pglstatp-toutiao.com'
-  - 'sf3-fe-tos.pglstatp-toutiao.com'
+  - '+.pglstatp-toutiao.com'
   - '+.pgmediaserve.com'
   - '+.pgpartner.com'
   - '+.analytics.phando.com'
@@ -7724,6 +7720,7 @@ payload:
   - '+.dmplog.qq.com'
   - '+.dp3.qq.com'
   - '+.e.qq.com'
+  - 'union.eff.qq.com'
   - '+.fodder.qq.com'
   - '+.fusion.qq.com'
   - '+.fw.qq.com'
@@ -8306,6 +8303,7 @@ payload:
   - '+.shuiguo.com'
   - 'umini.shujupie.com'
   - '+.ad.shunchangzhixing.com'
+  - 'report.shunchangzhixing.com'
   - '+.shunlianhudong.com'
   - '+.js.shunqi.com'
   - '+.trk.bc.shutterfly.com'

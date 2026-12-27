@@ -1,10 +1,10 @@
 # NAME: ads
 # AUTHOR: believems
 # TYPE: classical
-# UPDATED: 2026-12-26 23:40:17 CST
+# UPDATED: 2026-12-27 11:58:33 CST
 # DOMAIN-KEYWORD: 0
-# DOMAIN-SUFFIX: 11994
-# TOTAL: 12230
+# DOMAIN-SUFFIX: 11995
+# TOTAL: 12228
 payload:
   - DOMAIN-SUFFIX,dc-dragate-cn.heytapmobi.com
   - DOMAIN-SUFFIX,audio.ad
@@ -1121,6 +1121,7 @@ payload:
   - DOMAIN-SUFFIX,online.sh.cn
   - DOMAIN-SUFFIX,api.shanghailingye.cn
   - DOMAIN,bid.shanghailingye.cn
+  - DOMAIN,sdk-adx.shanghailingye.cn
   - DOMAIN-SUFFIX,shanhutech.cn
   - DOMAIN,shihuo.log.shihuocdn.cn
   - DOMAIN,shihuo-new.log.shihuocdn.cn
@@ -1132,6 +1133,7 @@ payload:
   - DOMAIN-SUFFIX,shuzilm.cn
   - DOMAIN,adservice.sigmob.cn
   - DOMAIN,dc.sigmob.cn
+  - DOMAIN,tm.sigmob.cn
   - DOMAIN-SUFFIX,siguatv.cn
   - DOMAIN-SUFFIX,adblock.sina.cn
   - DOMAIN-SUFFIX,ad.cj.sina.cn
@@ -2128,6 +2130,7 @@ payload:
   - DOMAIN-SUFFIX,66l11y82dn.com
   - DOMAIN-SUFFIX,sdk-track.66mobi.com
   - DOMAIN-SUFFIX,bj.ad.track.66mobi.com
+  - DOMAIN,tstatic.66mobi.com
   - DOMAIN-SUFFIX,6711.com
   - DOMAIN-SUFFIX,kl.67it.com
   - DOMAIN-SUFFIX,67qlvj0jcj.com
@@ -6090,6 +6093,7 @@ payload:
   - DOMAIN-SUFFIX,log-sdk.ksapisrv.com
   - DOMAIN-SUFFIX,multi-az-ulog.ksapisrv.com
   - DOMAIN-SUFFIX,ulog.ksapisrv.com
+  - DOMAIN,ulog-sdk.ksapisrv.com
   - DOMAIN-SUFFIX,ulogjs.ksapisrv.com
   - DOMAIN-SUFFIX,ulogs1.ksapisrv.com
   - DOMAIN-SUFFIX,ulogs2.ksapisrv.com
@@ -6965,6 +6969,7 @@ payload:
   - DOMAIN-SUFFIX,nb4ds7c13d.com
   - DOMAIN-SUFFIX,nb5a7g5r1.com
   - DOMAIN-SUFFIX,nbwsj9gnd.com
+  - DOMAIN,ad.nbxskeji.com
   - DOMAIN-SUFFIX,ncaudienceexchange.com
   - DOMAIN-SUFFIX,ncb6t8bn4.com
   - DOMAIN-SUFFIX,ncnwmwomz.com
@@ -7369,16 +7374,7 @@ payload:
   - DOMAIN-SUFFIX,permutive.com
   - DOMAIN-SUFFIX,personagraph.com
   - DOMAIN-SUFFIX,pfk94y5ke.com
-  - DOMAIN,pglstatp-toutiao.com
-  - DOMAIN,lf3-ad-union-sdk.pglstatp-toutiao.com
-  - DOMAIN,lf6-ad-union-sdk.pglstatp-toutiao.com
-  - DOMAIN,p1-be-pack-sign.pglstatp-toutiao.com
-  - DOMAIN,p2-be-pack-sign.pglstatp-toutiao.com
-  - DOMAIN,p3-be-pack-sign.pglstatp-toutiao.com
-  - DOMAIN,p4-be-pack-sign.pglstatp-toutiao.com
-  - DOMAIN,p5-be-pack-sign.pglstatp-toutiao.com
-  - DOMAIN,p6-be-pack-sign.pglstatp-toutiao.com
-  - DOMAIN,sf3-fe-tos.pglstatp-toutiao.com
+  - DOMAIN-SUFFIX,pglstatp-toutiao.com
   - DOMAIN-SUFFIX,pgmediaserve.com
   - DOMAIN-SUFFIX,pgpartner.com
   - DOMAIN-SUFFIX,analytics.phando.com
@@ -7726,6 +7722,7 @@ payload:
   - DOMAIN-SUFFIX,dmplog.qq.com
   - DOMAIN-SUFFIX,dp3.qq.com
   - DOMAIN-SUFFIX,e.qq.com
+  - DOMAIN,union.eff.qq.com
   - DOMAIN-SUFFIX,fodder.qq.com
   - DOMAIN-SUFFIX,fusion.qq.com
   - DOMAIN-SUFFIX,fw.qq.com
@@ -8308,6 +8305,7 @@ payload:
   - DOMAIN-SUFFIX,shuiguo.com
   - DOMAIN,umini.shujupie.com
   - DOMAIN-SUFFIX,ad.shunchangzhixing.com
+  - DOMAIN,report.shunchangzhixing.com
   - DOMAIN-SUFFIX,shunlianhudong.com
   - DOMAIN-SUFFIX,js.shunqi.com
   - DOMAIN-SUFFIX,trk.bc.shutterfly.com

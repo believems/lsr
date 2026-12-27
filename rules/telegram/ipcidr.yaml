@@ -1,7 +1,7 @@
 # NAME: telegram
 # AUTHOR: believems
 # TYPE: ipcidr
-# UPDATED: 2026-12-26 23:40:17 CST
+# UPDATED: 2026-12-27 11:58:33 CST
 # TOTAL: 11
 payload:
   - '149.154.160.0/20'

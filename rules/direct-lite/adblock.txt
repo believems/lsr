@@ -1,8 +1,8 @@
 # NAME: direct-lite
 # AUTHOR: believems
 # TYPE: adblock
-# UPDATED: 2026-12-26 23:40:17 CST
-# TOTAL: 32512
+# UPDATED: 2026-12-27 11:58:33 CST
+# TOTAL: 32511
 ||cnpc^
 ||petrochina^
 ||klszkj.com^
@@ -15794,7 +15794,6 @@
 ||pettypai.com^
 ||pftianshanno.com^
 ||pgaat.com^
-||pglstatp-toutiao.com^
 ||pglstatp-toutiao-b.com^
 ||pgmguvrax.com^
 ||pgosglobal.com^

@@ -1,10 +1,10 @@
 # NAME: direct-lite
 # AUTHOR: believems
 # TYPE: classical
-# UPDATED: 2026-12-26 23:40:17 CST
+# UPDATED: 2026-12-27 11:58:33 CST
 # DOMAIN-KEYWORD: 2
-# DOMAIN-SUFFIX: 32484
-# TOTAL: 32512
+# DOMAIN-SUFFIX: 32483
+# TOTAL: 32511
 payload:
   - DOMAIN-KEYWORD,cnpc
   - DOMAIN-KEYWORD,petrochina
@@ -15797,7 +15797,6 @@ payload:
   - DOMAIN-SUFFIX,pettypai.com
   - DOMAIN-SUFFIX,pftianshanno.com
   - DOMAIN-SUFFIX,pgaat.com
-  - DOMAIN-SUFFIX,pglstatp-toutiao.com
   - DOMAIN-SUFFIX,pglstatp-toutiao-b.com
   - DOMAIN-SUFFIX,pgmguvrax.com
   - DOMAIN-SUFFIX,pgosglobal.com

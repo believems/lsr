@@ -1,7 +1,7 @@
 # NAME: dnsmasq-china-lite
 # AUTHOR: believems
 # TYPE: adblock
-# UPDATED: 2026-12-26 23:40:17 CST
+# UPDATED: 2026-12-27 11:58:33 CST
 # TOTAL: 93584
 ||1nfinite.ai^
 ||502.ai^
