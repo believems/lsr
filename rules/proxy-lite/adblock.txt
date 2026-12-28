@@ -1,8 +1,8 @@
 # NAME: proxy-lite
 # AUTHOR: believems
 # TYPE: adblock
-# UPDATED: 2026-12-27 11:58:33 CST
-# TOTAL: 18544
+# UPDATED: 2026-12-28 12:27:25 CST
+# TOTAL: 18558
 ||sis001.com^
 ||6park.com^
 ||xwbo.com^
@@ -1830,6 +1830,7 @@
 ||aniscartujo.com^
 ||ankarazirvesi2018.com^
 ||annamilk.com^
+||anntw.com^
 ||annualpelvicexam.com^
 ||anobii.com^
 ||anon-v.com^
@@ -2028,6 +2029,7 @@
 ||asiansmaster.com^
 ||asianwifeporn.com^
 ||asiaone.com^
+||asiatimes.com^
 ||ask.com^
 ||asknudes.com^
 ||askstudent.com^
@@ -3523,6 +3525,7 @@
 ||cherrysave.com^
 ||chess.com^
 ||chesscomfiles.com^
+||chiangraitimes.com^
 ||chicagolandbmw.com^
 ||chicksonblackdicks.com^
 ||chickstagram.com^
@@ -5839,6 +5842,7 @@
 ||guccimuseo.com^
 ||guccitimeless.com^
 ||gumroad.com^
+||gunosy.com^
 ||gunsamerica.com^
 ||guochantube.com^
 ||guruofporn.com^
@@ -6427,6 +6431,7 @@
 ||hypnotube.com^
 ||i-123-hp.com^
 ||i-book.com^
+||i-meihua.com^
 ||i818hk.com^
 ||i91dz.com^
 ||iaablog.com^
@@ -6875,6 +6880,7 @@
 ||iyalc.com^
 ||iyouport.com^
 ||izmirautodeskegitimleri.com^
+||j-cast.com^
 ||jabcomix.com^
 ||blog.jackjia.com^
 ||jade-net-home.com^
@@ -7379,6 +7385,7 @@
 ||live.com^
 ||liveauction.com^
 ||livecamclips.com^
+||news.livedoor.com^
 ||livefilestore.com^
 ||livehdcams.com^
 ||livejasmin.com^
@@ -8420,6 +8427,7 @@
 ||newsexwap.com^
 ||newsexxxx.com^
 ||newsfeed.com^
+||newspicks.com^
 ||newstamago.com^
 ||newstatesman.com^
 ||newstimes.com^
@@ -8453,6 +8461,7 @@
 ||nickscipio.com^
 ||nicolepeters.com^
 ||niconico.com^
+||nifty.com^
 ||mo.nightlife141.com^
 ||nijiclamp.com^
 ||nijidoujin.com^
@@ -10333,6 +10342,7 @@
 ||sling.com^
 ||slinginternational.com^
 ||slotbitches.com^
+||slownews.com^
 ||slutload.com^
 ||slutmoonbeam.com^
 ||sluttyrat.com^
@@ -10344,6 +10354,7 @@
 ||smartfea.com^
 ||app.smartmailcloud.com^
 ||smartnastran.com^
+||smartnews.com^
 ||smartone.com^
 ||smartoneholdings.com^
 ||smartonerobotics.com^
@@ -10837,6 +10848,8 @@
 ||thai69.com^
 ||thaichix.com^
 ||thaicuties.com^
+||thaiexaminer.com^
+||thaipbsworld.com^
 ||thanksloyalty.com^
 ||thawte.com^
 ||the-area.com^
@@ -16945,6 +16958,7 @@
 ||termux.org^
 ||tew.org^
 ||texttobuy.org^
+||thaipublica.org^
 ||thechinacollection.org^
 ||themoviedb.org^
 ||theopportunityproject.org^

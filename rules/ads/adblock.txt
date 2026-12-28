@@ -1,7 +1,7 @@
 # NAME: ads
 # AUTHOR: believems
 # TYPE: adblock
-# UPDATED: 2026-12-27 11:58:33 CST
+# UPDATED: 2026-12-28 12:27:25 CST
 # TOTAL: 12228
 ||dc-dragate-cn.heytapmobi.com^
 ||audio.ad^
