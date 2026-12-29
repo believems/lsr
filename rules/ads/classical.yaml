@@ -1,10 +1,10 @@
 # NAME: ads
 # AUTHOR: believems
 # TYPE: classical
-# UPDATED: 2026-12-28 12:27:25 CST
+# UPDATED: 2026-12-29 13:42:26 CST
 # DOMAIN-KEYWORD: 0
 # DOMAIN-SUFFIX: 11995
-# TOTAL: 12228
+# TOTAL: 12243
 payload:
   - DOMAIN-SUFFIX,dc-dragate-cn.heytapmobi.com
   - DOMAIN-SUFFIX,audio.ad
@@ -5857,6 +5857,7 @@ payload:
   - DOMAIN-SUFFIX,log.jd.com
   - DOMAIN-SUFFIX,blackhole.m.jd.com
   - DOMAIN-SUFFIX,cc.m.jd.com
+  - DOMAIN,ex.m.jd.com
   - DOMAIN-SUFFIX,jpushjd.m.jd.com
   - DOMAIN-SUFFIX,mapi.m.jd.com
   - DOMAIN-SUFFIX,stat.m.jd.com
@@ -5867,6 +5868,7 @@ payload:
   - DOMAIN-SUFFIX,orbit.jd.com
   - DOMAIN-SUFFIX,policy.jd.com
   - DOMAIN-SUFFIX,sgm-w.jd.com
+  - DOMAIN,sh.jd.com
   - DOMAIN-SUFFIX,skdisplay.jd.com
   - DOMAIN-SUFFIX,ads.union.jd.com
   - DOMAIN-SUFFIX,uranus.jd.com
@@ -8700,6 +8702,7 @@ payload:
   - DOMAIN-SUFFIX,sc-report.tantanapp.com
   - DOMAIN-SUFFIX,seiya.tantanapp.com
   - DOMAIN-SUFFIX,tanv.com
+  - DOMAIN,bdlog.tanx.com
   - DOMAIN-SUFFIX,cdn.tanx.com
   - DOMAIN-SUFFIX,click.tanx.com
   - DOMAIN-SUFFIX,cms.tanx.com
@@ -8900,6 +8903,7 @@ payload:
   - DOMAIN-SUFFIX,analytics.tiktok.com
   - DOMAIN,business-api.tiktok.com
   - DOMAIN-SUFFIX,mcs-va.tiktok.com
+  - DOMAIN,analytics.us.tiktok.com
   - DOMAIN-SUFFIX,mcs-va.tiktokv.com
   - DOMAIN-SUFFIX,timeprince.com
   - DOMAIN-SUFFIX,engage.tines.com
@@ -9585,6 +9589,7 @@ payload:
   - DOMAIN-SUFFIX,volcano98.com
   - DOMAIN-SUFFIX,apm.volccdn.com
   - DOMAIN,klink.volceapplog.com
+  - DOMAIN,toblog.volceapplog.com
   - DOMAIN-SUFFIX,httpdns.volcengineapi.com
   - DOMAIN-SUFFIX,apmplus.ap-southeast-1.volces.com
   - DOMAIN-SUFFIX,apmplus.volces.com
@@ -9710,13 +9715,24 @@ payload:
   - DOMAIN-SUFFIX,weiakbtck.com
   - DOMAIN-SUFFIX,ad.weibo.com
   - DOMAIN-SUFFIX,alitui.weibo.com
-  - DOMAIN,biz.weibo.com
   - DOMAIN,adstrategy.biz.weibo.com
+  - DOMAIN,brandvideo.biz.weibo.com
+  - DOMAIN,cheka.biz.weibo.com
+  - DOMAIN,kadmimage.biz.weibo.com
+  - DOMAIN,sdkaction.biz.weibo.com
+  - DOMAIN,sdkclick.biz.weibo.com
+  - DOMAIN,sdkmonitor.biz.weibo.com
+  - DOMAIN,vs.biz.weibo.com
   - DOMAIN-SUFFIX,tui.weibo.com
   - DOMAIN,adimg.uve.weibo.com
   - DOMAIN,bootpreload.uve.weibo.com
+  - DOMAIN,bootrealtime.uve.weibo.com
   - DOMAIN,datacollection.uve.weibo.com
+  - DOMAIN,preload-click.uve.weibo.com
+  - DOMAIN,preload-impression.uve.weibo.com
   - DOMAIN,sdkapp.uve.weibo.com
+  - DOMAIN,sdkclick.uve.weibo.com
+  - DOMAIN,wbapp.uve.weibo.com
   - DOMAIN-SUFFIX,widget.weibo.com
   - DOMAIN-SUFFIX,api-z.weidian.com
   - DOMAIN-SUFFIX,logtake.weidian.com
@@ -10157,7 +10173,6 @@ payload:
   - DOMAIN,ads.auctions.yahoo.com
   - DOMAIN,log.fc.yahoo.com
   - DOMAIN,ads.finance.yahoo.com
-  - DOMAIN,gemini.yahoo.com
   - DOMAIN,geo.yahoo.com
   - DOMAIN-SUFFIX,marketingsolutions.yahoo.com
   - DOMAIN,analytics.query.yahoo.com
