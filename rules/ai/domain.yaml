@@ -1,8 +1,8 @@
 # NAME: ai
 # AUTHOR: believems
 # TYPE: domain
-# UPDATED: 2026-12-29 13:42:26 CST
-# TOTAL: 263
+# UPDATED: 2026-12-30 12:42:45 CST
+# TOTAL: 265
 payload:
   - '+.statsigapi.net'
   - '+.statsig.com'
@@ -168,6 +168,7 @@ payload:
   - '+.makersuite.google.com'
   - '+.notebook.google.com'
   - '+.opal.google.com'
+  - '+.stitch.google.com'
   - 'aicode.googleapis.com'
   - 'aida.googleapis.com'
   - 'aisandbox-pa.googleapis.com'
@@ -184,6 +185,7 @@ payload:
   - 'labstailwind.pa.googleapis.com'
   - 'proactivebackend-pa.googleapis.com'
   - 'robinfrontend-pa.googleapis.com'
+  - 'stitch.googleapis.com'
   - '+.grokbot.com'
   - '+.grokipedia.com'
   - '+.gemini.gstatic.com'

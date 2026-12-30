@@ -1,10 +1,10 @@
 # NAME: safe
 # AUTHOR: believems
 # TYPE: classical
-# UPDATED: 2026-12-29 13:42:26 CST
+# UPDATED: 2026-12-30 12:42:45 CST
 # DOMAIN-KEYWORD: 0
 # DOMAIN-SUFFIX: 1511
-# TOTAL: 1522
+# TOTAL: 1523
 DOMAIN-SUFFIX,okx.ac
 DOMAIN-SUFFIX,hsbc.ae
 DOMAIN-SUFFIX,mastercard.ae
@@ -755,6 +755,7 @@ DOMAIN-SUFFIX,onfinality.io
 DOMAIN-SUFFIX,opensea.io
 DOMAIN,deribit.cdn.prismic.io
 DOMAIN-SUFFIX,saasexch.io
+DOMAIN,o30969.ingest.us.sentry.io
 DOMAIN-SUFFIX,stealthex.io
 DOMAIN-SUFFIX,trezor.io
 DOMAIN-SUFFIX,truefi.io

@@ -1,8 +1,8 @@
 # NAME: proxy-lite
 # AUTHOR: believems
 # TYPE: adblock
-# UPDATED: 2026-12-29 13:42:26 CST
-# TOTAL: 18558
+# UPDATED: 2026-12-30 12:42:45 CST
+# TOTAL: 18560
 ||sis001.com^
 ||6park.com^
 ||xwbo.com^
@@ -10577,6 +10577,7 @@
 ||steemit.com^
 ||steezylist.com^
 ||steganos.com^
+||stel.com^
 ||stepfamilyporn.com^
 ||stephaniered.com^
 ||stepmaturesex.com^
@@ -17275,6 +17276,7 @@
 ||toomadporn.pro^
 ||tubev.pro^
 ||usocial.pro^
+||v2ex.pro^
 ||vaginapics.pro^
 ||verisign.pro^
 ||wwwpornhub.pro^

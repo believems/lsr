@@ -1,7 +1,7 @@
 # NAME: proxy@direct
 # AUTHOR: believems
 # TYPE: domain
-# UPDATED: 2026-12-29 13:42:26 CST
+# UPDATED: 2026-12-30 12:42:45 CST
 # TOTAL: 291
 +.21vbc.com
 +.21vbluecloud.com

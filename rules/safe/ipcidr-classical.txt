@@ -1,7 +1,7 @@
 # NAME: safe
 # AUTHOR: believems
 # TYPE: classical
-# UPDATED: 2026-12-29 13:42:26 CST
+# UPDATED: 2026-12-30 12:42:45 CST
 # TOTAL: 20
 IP-CIDR,103.252.112.0/22,no-resolve
 IP-CIDR,104.244.41.0/24,no-resolve

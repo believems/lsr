@@ -1,8 +1,8 @@
 # NAME: safe
 # AUTHOR: believems
 # TYPE: domain
-# UPDATED: 2026-12-29 13:42:26 CST
-# TOTAL: 1522
+# UPDATED: 2026-12-30 12:42:45 CST
+# TOTAL: 1523
 payload:
   - '+.okx.ac'
   - '+.hsbc.ae'
@@ -754,6 +754,7 @@ payload:
   - '+.opensea.io'
   - 'deribit.cdn.prismic.io'
   - '+.saasexch.io'
+  - 'o30969.ingest.us.sentry.io'
   - '+.stealthex.io'
   - '+.trezor.io'
   - '+.truefi.io'

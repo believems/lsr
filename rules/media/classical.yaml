@@ -1,10 +1,10 @@
 # NAME: media
 # AUTHOR: believems
 # TYPE: classical
-# UPDATED: 2026-12-29 13:42:26 CST
+# UPDATED: 2026-12-30 12:42:45 CST
 # DOMAIN-KEYWORD: 0
-# DOMAIN-SUFFIX: 1762
-# TOTAL: 1787
+# DOMAIN-SUFFIX: 1771
+# TOTAL: 1802
 payload:
   - DOMAIN-SUFFIX,youtube.co.ae
   - DOMAIN-SUFFIX,youtube.ae
@@ -523,11 +523,12 @@ payload:
   - DOMAIN-SUFFIX,globoplay.com
   - DOMAIN-SUFFIX,golosameriki.com
   - DOMAIN-SUFFIX,gooddaychicago.com
-  - DOMAIN-SUFFIX,wide-youtube.l.google.com
-  - DOMAIN-SUFFIX,youtube-ui.l.google.com
-  - DOMAIN-SUFFIX,youtube.googleapis.com
-  - DOMAIN-SUFFIX,youtubeembeddedplayer.googleapis.com
-  - DOMAIN-SUFFIX,youtubei.googleapis.com
+  - DOMAIN,wide-youtube.l.google.com
+  - DOMAIN,youtube-ui.l.google.com
+  - DOMAIN,jnn-pa.googleapis.com
+  - DOMAIN,youtube.googleapis.com
+  - DOMAIN,youtubeembeddedplayer.googleapis.com
+  - DOMAIN,youtubei.googleapis.com
   - DOMAIN,yt3.googleusercontent.com
   - DOMAIN-SUFFIX,googlevideo.com
   - DOMAIN-SUFFIX,green-box-tv.com
@@ -1003,12 +1004,15 @@ payload:
   - DOMAIN-SUFFIX,youtube.com
   - DOMAIN-SUFFIX,youtube-3rd-party.com
   - DOMAIN-SUFFIX,youtube-nocookie.com
+  - DOMAIN-SUFFIX,youtubebrandcast.com
   - DOMAIN-SUFFIX,youtubeeducation.com
   - DOMAIN-SUFFIX,youtubefanfest.com
   - DOMAIN-SUFFIX,youtubegaming.com
   - DOMAIN-SUFFIX,youtubego.com
   - DOMAIN-SUFFIX,youtubekids.com
   - DOMAIN-SUFFIX,youtubemobilesupport.com
+  - DOMAIN-SUFFIX,youtubemusic.com
+  - DOMAIN-SUFFIX,youtubetv.com
   - DOMAIN-SUFFIX,ytimg.com
   - DOMAIN-SUFFIX,yzzk.com
   - DOMAIN-SUFFIX,zaobao.com
@@ -1023,6 +1027,7 @@ payload:
   - DOMAIN-SUFFIX,zwtvusa.com
   - DOMAIN-SUFFIX,youtube.co.cr
   - DOMAIN-SUFFIX,youtube.cr
+  - DOMAIN-SUFFIX,youtube.com.cy
   - DOMAIN-SUFFIX,epochtimes.cz
   - DOMAIN-SUFFIX,velkaepocha.cz
   - DOMAIN-SUFFIX,youtube.cz
@@ -1039,6 +1044,7 @@ payload:
   - DOMAIN-SUFFIX,youtube.com.do
   - DOMAIN-SUFFIX,foxsports.com.ec
   - DOMAIN-SUFFIX,youtube.com.ec
+  - DOMAIN-SUFFIX,youtube.ec
   - DOMAIN-SUFFIX,youtube.com.ee
   - DOMAIN-SUFFIX,thismon.ee
   - DOMAIN-SUFFIX,youtube.ee
@@ -1135,6 +1141,7 @@ payload:
   - DOMAIN-SUFFIX,unwire.hk
   - DOMAIN-SUFFIX,youtube.hk
   - DOMAIN-SUFFIX,youtube.com.hn
+  - DOMAIN-SUFFIX,youtube.hn
   - DOMAIN-SUFFIX,youtube.com.hr
   - DOMAIN-SUFFIX,youtube.hr
   - DOMAIN-SUFFIX,youtube.co.hu
@@ -1142,6 +1149,7 @@ payload:
   - DOMAIN-SUFFIX,youtube.hu
   - DOMAIN-SUFFIX,youtube.co.id
   - DOMAIN-SUFFIX,youtubego.co.id
+  - DOMAIN-SUFFIX,youtube.id
   - DOMAIN-SUFFIX,youtubego.id
   - DOMAIN-SUFFIX,mailonsunday.ie
   - DOMAIN-SUFFIX,skysports.ie
@@ -1197,6 +1205,7 @@ payload:
   - DOMAIN-SUFFIX,youtube.iq
   - DOMAIN-SUFFIX,youtube.is
   - DOMAIN-SUFFIX,cnn.it
+  - DOMAIN-SUFFIX,youtube.co.it
   - DOMAIN-SUFFIX,epochtimes.it
   - DOMAIN-SUFFIX,huffingtonpost.it
   - DOMAIN-SUFFIX,skyoceanrescue.it
@@ -1272,6 +1281,7 @@ payload:
   - DOMAIN-SUFFIX,tvnaviweb.jp
   - DOMAIN-SUFFIX,youtube.jp
   - DOMAIN-SUFFIX,youtube.co.ke
+  - DOMAIN-SUFFIX,youtube.com.kh
   - DOMAIN-SUFFIX,bloomberg.co.kr
   - DOMAIN-SUFFIX,epochtimes.co.kr
   - DOMAIN-SUFFIX,ntdtv.co.kr
@@ -1285,6 +1295,7 @@ payload:
   - DOMAIN-SUFFIX,youtube.kz
   - DOMAIN-SUFFIX,youtube.la
   - DOMAIN-SUFFIX,youtube.com.lb
+  - DOMAIN-SUFFIX,youtube.li
   - DOMAIN-SUFFIX,rtde.life
   - DOMAIN-SUFFIX,book1917.live
   - DOMAIN-SUFFIX,rtde.live
@@ -1299,6 +1310,7 @@ payload:
   - DOMAIN-SUFFIX,youtube.co.ma
   - DOMAIN-SUFFIX,youtube.ma
   - DOMAIN-SUFFIX,youtube.md
+  - DOMAIN-SUFFIX,youtube.co.me
   - DOMAIN-SUFFIX,my-magazine.me
   - DOMAIN-SUFFIX,nytcn.me
   - DOMAIN-SUFFIX,rtde.me
@@ -1416,9 +1428,11 @@ payload:
   - DOMAIN-SUFFIX,youtube.com.ng
   - DOMAIN-SUFFIX,youtube.ng
   - DOMAIN-SUFFIX,nhk
+  - DOMAIN-SUFFIX,youtube.co.ni
   - DOMAIN-SUFFIX,youtube.com.ni
   - DOMAIN-SUFFIX,youtube.ni
   - DOMAIN-SUFFIX,businessinsider.nl
+  - DOMAIN-SUFFIX,youtube.co.nl
   - DOMAIN-SUFFIX,epochtimes.nl
   - DOMAIN-SUFFIX,youtube.nl
   - DOMAIN-SUFFIX,youtube.no
@@ -1544,6 +1558,7 @@ payload:
   - DOMAIN-SUFFIX,1917live.red
   - DOMAIN-SUFFIX,youtube.com.ro
   - DOMAIN-SUFFIX,youtube.ro
+  - DOMAIN-SUFFIX,youtube.co.rs
   - DOMAIN-SUFFIX,reut.rs
   - DOMAIN-SUFFIX,rt.rs
   - DOMAIN-SUFFIX,tmsnrt.rs

@@ -1,8 +1,8 @@
 # NAME: ads
 # AUTHOR: believems
 # TYPE: domain
-# UPDATED: 2026-12-29 13:42:26 CST
-# TOTAL: 12243
+# UPDATED: 2026-12-30 12:42:45 CST
+# TOTAL: 12244
 payload:
   - '+.dc-dragate-cn.heytapmobi.com'
   - '+.audio.ad'
@@ -8315,6 +8315,7 @@ payload:
   - '+.sigmob.com'
   - '+.signalayer.com'
   - '+.signalszone.com'
+  - '+.sillyconfusion.com'
   - '+.sillyscrew.com'
   - '+.silvermob.com'
   - '+.simicloud.com'
