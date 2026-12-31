@@ -1,8 +1,8 @@
 # NAME: google
 # AUTHOR: believems
 # TYPE: adblock
-# UPDATED: 2026-12-30 12:42:45 CST
-# TOTAL: 633
+# UPDATED: 2026-12-31 12:48:12 CST
+# TOTAL: 634
 ||google.ad^
 ||blogspot.ae^
 ||google.ae^
@@ -12,6 +12,7 @@
 ||google.com.ai^
 ||g.ai^
 ||gemma.ai^
+||google.ai^
 ||blogspot.al^
 ||google.al^
 ||blogspot.am^

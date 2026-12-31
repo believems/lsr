@@ -1,10 +1,10 @@
 # NAME: safe
 # AUTHOR: believems
 # TYPE: classical
-# UPDATED: 2026-12-30 12:42:45 CST
+# UPDATED: 2026-12-31 12:48:12 CST
 # DOMAIN-KEYWORD: 0
-# DOMAIN-SUFFIX: 1511
-# TOTAL: 1523
+# DOMAIN-SUFFIX: 1513
+# TOTAL: 1525
 payload:
   - DOMAIN-SUFFIX,okx.ac
   - DOMAIN-SUFFIX,hsbc.ae
@@ -1074,6 +1074,7 @@ payload:
   - DOMAIN-SUFFIX,litecoin.org
   - DOMAIN-SUFFIX,mastercardcenter.org
   - DOMAIN-SUFFIX,mastercardcenterforinclusivegrowth.org
+  - DOMAIN-SUFFIX,nano.org
   - DOMAIN-SUFFIX,paily.org
   - DOMAIN-SUFFIX,paypa1.org
   - DOMAIN-SUFFIX,paypal-activate.org
@@ -1406,6 +1407,7 @@ payload:
   - DOMAIN-SUFFIX,vfbank.ru
   - DOMAIN-SUFFIX,vlb100.ru
   - DOMAIN-SUFFIX,vlbb.ru
+  - DOMAIN-SUFFIX,vneshtbank.ru
   - DOMAIN-SUFFIX,vtb.ru
   - DOMAIN-SUFFIX,vtbbo.ru
   - DOMAIN-SUFFIX,wb-bank.ru

@@ -1,10 +1,10 @@
 # NAME: proxy-lite
 # AUTHOR: believems
 # TYPE: classical
-# UPDATED: 2026-12-30 12:42:45 CST
+# UPDATED: 2026-12-31 12:48:12 CST
 # DOMAIN-KEYWORD: 1
-# DOMAIN-SUFFIX: 18493
-# TOTAL: 18560
+# DOMAIN-SUFFIX: 18496
+# TOTAL: 18563
 payload:
   - DOMAIN-SUFFIX,sis001.com
   - DOMAIN-SUFFIX,6park.com
@@ -91,7 +91,6 @@ payload:
   - DOMAIN-SUFFIX,github.ai
   - DOMAIN-SUFFIX,gmgn.ai
   - DOMAIN-SUFFIX,gmo-research.ai
-  - DOMAIN-SUFFIX,google.ai
   - DOMAIN-SUFFIX,goup.ai
   - DOMAIN-SUFFIX,hakaru.ai
   - DOMAIN-SUFFIX,intel.ai
@@ -12548,6 +12547,7 @@ payload:
   - DOMAIN-SUFFIX,vk.company
   - DOMAIN-SUFFIX,hg.cool
   - DOMAIN-SUFFIX,sp.cool
+  - DOMAIN-SUFFIX,utopia.cool
   - DOMAIN-SUFFIX,v2ray.cool
   - DOMAIN-SUFFIX,yhy.cool
   - DOMAIN-SUFFIX,corsica
@@ -14876,6 +14876,7 @@ payload:
   - DOMAIN-SUFFIX,instagramhashtags.net
   - DOMAIN-SUFFIX,instagramtakipcisatinal.net
   - DOMAIN-SUFFIX,instaplayer.net
+  - DOMAIN-SUFFIX,int-azure-api.net
   - DOMAIN-SUFFIX,intel-research.net
   - DOMAIN-SUFFIX,intel-university-collaboration.net
   - DOMAIN-SUFFIX,intelatom.net
@@ -15624,6 +15625,7 @@ payload:
   - DOMAIN-SUFFIX,willw.net
   - DOMAIN-SUFFIX,windows.net
   - DOMAIN-SUFFIX,windows-int.net
+  - DOMAIN-SUFFIX,windows-ppe.net
   - DOMAIN-SUFFIX,windowscommunity.net
   - DOMAIN-SUFFIX,winhec.net
   - DOMAIN-SUFFIX,wiresock.net
@@ -16646,6 +16648,7 @@ payload:
   - DOMAIN-SUFFIX,naacoalition.org
   - DOMAIN-SUFFIX,nalandabodhi.org
   - DOMAIN-SUFFIX,nalandawest.org
+  - DOMAIN-SUFFIX,nano.org
   - DOMAIN-SUFFIX,nanopool.org
   - DOMAIN-SUFFIX,nationalawakening.org
   - DOMAIN-SUFFIX,nationalinterest.org

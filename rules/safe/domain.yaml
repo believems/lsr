@@ -1,8 +1,8 @@
 # NAME: safe
 # AUTHOR: believems
 # TYPE: domain
-# UPDATED: 2026-12-30 12:42:45 CST
-# TOTAL: 1523
+# UPDATED: 2026-12-31 12:48:12 CST
+# TOTAL: 1525
 payload:
   - '+.okx.ac'
   - '+.hsbc.ae'
@@ -1072,6 +1072,7 @@ payload:
   - '+.litecoin.org'
   - '+.mastercardcenter.org'
   - '+.mastercardcenterforinclusivegrowth.org'
+  - '+.nano.org'
   - '+.paily.org'
   - '+.paypa1.org'
   - '+.paypal-activate.org'
@@ -1404,6 +1405,7 @@ payload:
   - '+.vfbank.ru'
   - '+.vlb100.ru'
   - '+.vlbb.ru'
+  - '+.vneshtbank.ru'
   - '+.vtb.ru'
   - '+.vtbbo.ru'
   - '+.wb-bank.ru'

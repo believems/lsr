@@ -1,10 +1,10 @@
 # NAME: direct-lite
 # AUTHOR: believems
 # TYPE: classical
-# UPDATED: 2026-12-30 12:42:45 CST
+# UPDATED: 2026-12-31 12:48:12 CST
 # DOMAIN-KEYWORD: 2
-# DOMAIN-SUFFIX: 32483
-# TOTAL: 32511
+# DOMAIN-SUFFIX: 32491
+# TOTAL: 32519
 payload:
   - DOMAIN-KEYWORD,cnpc
   - DOMAIN-KEYWORD,petrochina
@@ -3620,6 +3620,7 @@ payload:
   - DOMAIN-SUFFIX,baiduwaf.com
   - DOMAIN-SUFFIX,baiduwebgame.com
   - DOMAIN-SUFFIX,baiduxiaodai.com
+  - DOMAIN-SUFFIX,baiduyijian.com
   - DOMAIN-SUFFIX,baiduyuncdn.com
   - DOMAIN-SUFFIX,baiduyundns.com
   - DOMAIN-SUFFIX,baiduyunwaf.com
@@ -4716,6 +4717,7 @@ payload:
   - DOMAIN-SUFFIX,cdcemc.com
   - DOMAIN-SUFFIX,cdchjyy.com
   - DOMAIN-SUFFIX,cddtxd.com
+  - DOMAIN-SUFFIX,cddyjy.com
   - DOMAIN-SUFFIX,cdeidc.com
   - DOMAIN-SUFFIX,cdf-hn.com
   - DOMAIN-SUFFIX,cdfgsanya.com
@@ -4931,6 +4933,7 @@ payload:
   - DOMAIN-SUFFIX,cgames.com
   - DOMAIN-SUFFIX,cgmkeaefu.com
   - DOMAIN-SUFFIX,cgoec-tencentclb.com
+  - DOMAIN-SUFFIX,cgsan.com
   - DOMAIN-SUFFIX,cgsgame.com
   - DOMAIN-SUFFIX,cguan.com
   - DOMAIN-SUFFIX,cgws.com
@@ -6124,6 +6127,7 @@ payload:
   - DOMAIN-SUFFIX,cyqxtpdit.com
   - DOMAIN-SUFFIX,cyrcwzpw.com
   - DOMAIN-SUFFIX,cyrftech.com
+  - DOMAIN-SUFFIX,cysuo.com
   - DOMAIN-SUFFIX,cyts.com
   - DOMAIN-SUFFIX,cytsaas.com
   - DOMAIN-SUFFIX,cyudun.com
@@ -16406,6 +16410,7 @@ payload:
   - DOMAIN-SUFFIX,qianuni.com
   - DOMAIN-SUFFIX,qianwen.com
   - DOMAIN-SUFFIX,qianwenai.com
+  - DOMAIN-SUFFIX,qianwenaiapi.com
   - DOMAIN-SUFFIX,qianxin.com
   - DOMAIN-SUFFIX,qianxin-anyu.com
   - DOMAIN-SUFFIX,qianxincdn.com
@@ -24401,6 +24406,7 @@ payload:
   - DOMAIN-SUFFIX,yipaiban.com
   - DOMAIN-SUFFIX,yipaijichuan.com
   - DOMAIN-SUFFIX,yipmguzvz.com
+  - DOMAIN-SUFFIX,yiqiaigc.com
   - DOMAIN-SUFFIX,yiqianbao.com
   - DOMAIN-SUFFIX,yiqibuduoduo.com
   - DOMAIN-SUFFIX,yiqifu.com
@@ -26483,6 +26489,7 @@ payload:
   - DOMAIN-SUFFIX,b23.link
   - DOMAIN-SUFFIX,cloudhost.link
   - DOMAIN-SUFFIX,dh.link
+  - DOMAIN-SUFFIX,doubao.link
   - DOMAIN-SUFFIX,duihuan.link
   - DOMAIN-SUFFIX,duoduo.link
   - DOMAIN-SUFFIX,dzy.link
@@ -32346,6 +32353,7 @@ payload:
   - DOMAIN-SUFFIX,ytoluohan.xin
   - DOMAIN-SUFFIX,yuebuy.xin
   - DOMAIN-SUFFIX,yuqing.xin
+  - DOMAIN-SUFFIX,zjxingyun.xin
   - DOMAIN-SUFFIX,xn--1qqw23a
   - DOMAIN-SUFFIX,xn--3bst00m
   - DOMAIN-SUFFIX,xn--3ds443g

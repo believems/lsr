@@ -1,8 +1,8 @@
 # NAME: proxy-lite
 # AUTHOR: believems
 # TYPE: adblock
-# UPDATED: 2026-12-30 12:42:45 CST
-# TOTAL: 18560
+# UPDATED: 2026-12-31 12:48:12 CST
+# TOTAL: 18563
 ||sis001.com^
 ||6park.com^
 ||xwbo.com^
@@ -88,7 +88,6 @@
 ||github.ai^
 ||gmgn.ai^
 ||gmo-research.ai^
-||google.ai^
 ||goup.ai^
 ||hakaru.ai^
 ||intel.ai^
@@ -12545,6 +12544,7 @@
 ||vk.company^
 ||hg.cool^
 ||sp.cool^
+||utopia.cool^
 ||v2ray.cool^
 ||yhy.cool^
 ||corsica^
@@ -14873,6 +14873,7 @@
 ||instagramhashtags.net^
 ||instagramtakipcisatinal.net^
 ||instaplayer.net^
+||int-azure-api.net^
 ||intel-research.net^
 ||intel-university-collaboration.net^
 ||intelatom.net^
@@ -15621,6 +15622,7 @@
 ||willw.net^
 ||windows.net^
 ||windows-int.net^
+||windows-ppe.net^
 ||windowscommunity.net^
 ||winhec.net^
 ||wiresock.net^
@@ -16643,6 +16645,7 @@
 ||naacoalition.org^
 ||nalandabodhi.org^
 ||nalandawest.org^
+||nano.org^
 ||nanopool.org^
 ||nationalawakening.org^
 ||nationalinterest.org^

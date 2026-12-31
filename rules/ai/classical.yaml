@@ -1,10 +1,10 @@
 # NAME: ai
 # AUTHOR: believems
 # TYPE: classical
-# UPDATED: 2026-12-30 12:42:45 CST
+# UPDATED: 2026-12-31 12:48:12 CST
 # DOMAIN-KEYWORD: 0
-# DOMAIN-SUFFIX: 217
-# TOTAL: 265
+# DOMAIN-SUFFIX: 218
+# TOTAL: 266
 payload:
   - DOMAIN-SUFFIX,statsigapi.net
   - DOMAIN-SUFFIX,statsig.com
@@ -85,6 +85,7 @@ payload:
   - DOMAIN-SUFFIX,duck.ai
   - DOMAIN-SUFFIX,g.ai
   - DOMAIN-SUFFIX,gemma.ai
+  - DOMAIN-SUFFIX,google.ai
   - DOMAIN-SUFFIX,grazie.ai
   - DOMAIN-SUFFIX,h2o.ai
   - DOMAIN-SUFFIX,jasper.ai

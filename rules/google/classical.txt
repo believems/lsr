@@ -1,10 +1,10 @@
 # NAME: google
 # AUTHOR: believems
 # TYPE: classical
-# UPDATED: 2026-12-30 12:42:45 CST
+# UPDATED: 2026-12-31 12:48:12 CST
 # DOMAIN-KEYWORD: 0
-# DOMAIN-SUFFIX: 632
-# TOTAL: 633
+# DOMAIN-SUFFIX: 633
+# TOTAL: 634
 DOMAIN-SUFFIX,google.ad
 DOMAIN-SUFFIX,blogspot.ae
 DOMAIN-SUFFIX,google.ae
@@ -14,6 +14,7 @@ DOMAIN-SUFFIX,api.ai
 DOMAIN-SUFFIX,google.com.ai
 DOMAIN-SUFFIX,g.ai
 DOMAIN-SUFFIX,gemma.ai
+DOMAIN-SUFFIX,google.ai
 DOMAIN-SUFFIX,blogspot.al
 DOMAIN-SUFFIX,google.al
 DOMAIN-SUFFIX,blogspot.am

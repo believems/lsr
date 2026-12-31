@@ -1,8 +1,8 @@
 # NAME: dnsmasq-china-lite
 # AUTHOR: believems
 # TYPE: domain
-# UPDATED: 2026-12-30 12:42:45 CST
-# TOTAL: 93584
+# UPDATED: 2026-12-31 12:48:12 CST
+# TOTAL: 93582
 +.1nfinite.ai
 +.502.ai
 +.accio.ai
@@ -75162,7 +75162,6 @@
 +.yiqi.com
 +.yiqi35.com
 +.yiqi4.com
-+.yiqiaigc.com
 +.yiqianlian.com
 +.yiqiao88.com
 +.yiqiaochina.com
@@ -93213,7 +93212,6 @@
 +.yidianting.xin
 +.yunyin.xin
 +.zeusai.xin
-+.zjxingyun.xin
 +.000714.xyz
 +.00117163.xyz
 +.004837963.xyz

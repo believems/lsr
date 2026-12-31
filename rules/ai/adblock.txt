@@ -1,8 +1,8 @@
 # NAME: ai
 # AUTHOR: believems
 # TYPE: adblock
-# UPDATED: 2026-12-30 12:42:45 CST
-# TOTAL: 265
+# UPDATED: 2026-12-31 12:48:12 CST
+# TOTAL: 266
 ||statsigapi.net^
 ||statsig.com^
 ||featureassets.org^
@@ -82,6 +82,7 @@
 ||duck.ai^
 ||g.ai^
 ||gemma.ai^
+||google.ai^
 ||grazie.ai^
 ||h2o.ai^
 ||jasper.ai^

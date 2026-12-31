@@ -1,8 +1,8 @@
 # NAME: proxy@direct
 # AUTHOR: believems
 # TYPE: domain
-# UPDATED: 2026-12-30 12:42:45 CST
-# TOTAL: 291
+# UPDATED: 2026-12-31 12:48:12 CST
+# TOTAL: 292
 payload:
   - '+.21vbc.com'
   - '+.21vbluecloud.com'
@@ -81,6 +81,7 @@ payload:
   - '+.oscdn.apple.com'
   - '+.pancake.apple.com'
   - '+.pba0.apple.com'
+  - 'device-config.pcms.apple.com'
   - 'podcasts.apple.com'
   - 'amp-api.podcasts.apple.com'
   - '+.init-p01st.push.apple.com'

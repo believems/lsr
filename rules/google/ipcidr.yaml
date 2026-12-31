@@ -1,7 +1,7 @@
 # NAME: google
 # AUTHOR: believems
 # TYPE: ipcidr
-# UPDATED: 2026-12-30 12:42:45 CST
+# UPDATED: 2026-12-31 12:48:12 CST
 # TOTAL: 148
 payload:
   - '104.154.0.0/15'
