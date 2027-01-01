@@ -1,7 +1,7 @@
 # NAME: google
 # AUTHOR: believems
 # TYPE: classical
-# UPDATED: 2027-01-01 13:04:02 CST
+# UPDATED: 2027-01-01 17:58:22 CST
 # TOTAL: 148
 IP-CIDR,104.154.0.0/15,no-resolve
 IP-CIDR,104.196.0.0/14,no-resolve

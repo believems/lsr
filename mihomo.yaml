@@ -105,7 +105,7 @@ sniffer:
   parse-pure-ip: true
   override-destination: false
   sniff: { HTTP: { ports: [80,8080-8880], override-destination: true }, TLS: { ports: [443,8443] }, QUIC: { ports: [443,8443] } }
-  skip-domain: ['rule-set:ads,proxy@direct,ai,download,safe,google,media,proxy-lite,direct-lite,dnsmasq-china-lite']
+  skip-domain: ['rule-set:ads,proxy@direct,download,safe,google,media,proxy-lite,direct-lite,dnsmasq-china-lite']
   skip-src-address: ['rule-set:telegram_ip,safe_ip,google_ip,media_ip,direct_ip']
 ip: &ip { type: http, interval: 86400, proxy: 代理连接, behavior: ipcidr, format: mrs }
 domain: &domain { type: http, interval: 86400, proxy: 代理连接, behavior: domain, format: mrs }
