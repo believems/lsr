@@ -56,6 +56,9 @@ text-replacements:
   https://raw.githubusercontent.com/echs-top/proxy/main/mrs/ip/telegram.mrs: 'https://raw.githubusercontent.com/believems/lsr/main/rules/telegram/ipcidr.mrs'
   # ② DNS 组合键 ai 移除（合并集 ai 由下方单条注入前置 rcode://success，组合键里 ai 成死条目）
   'rule-set:ai,download,safe,google,media,proxy-lite': 'rule-set:download,safe,google,media,proxy-lite'
+  # ③ 嗅探跳过列表 ai 移除（ClashBarX v1.5 D21/D27）：浏览器自带安全 DNS 时连接不带域名，
+  #    只有靠嗅探 SNI 才能命中 AI 规则集并走 AI 分组；ai 留在 skip-domain 会让这类连接绕开 AI 出口。
+  'rule-set:ads,proxy@direct,ai,download,safe,google,media,proxy-lite,direct-lite,dnsmasq-china-lite': 'rule-set:ads,proxy@direct,download,safe,google,media,proxy-lite,direct-lite,dnsmasq-china-lite'
 
 # —— 规则集注入（r4：仅剩一条 DNS 前置；规则层/造 provider 由基座＋替换承担）——
 inject-rulesets:
