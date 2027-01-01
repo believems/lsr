@@ -1,8 +1,8 @@
 # NAME: google
 # AUTHOR: believems
 # TYPE: domain
-# UPDATED: 2026-12-31 12:48:12 CST
-# TOTAL: 634
+# UPDATED: 2027-01-01 13:04:02 CST
+# TOTAL: 636
 payload:
   - '+.google.ad'
   - '+.blogspot.ae'
@@ -98,6 +98,7 @@ payload:
   - '+.actifio.com'
   - '+.admeld.com'
   - '+.admob.com'
+  - '+.adsbygoogle.com'
   - '+.adsense.com'
   - '+.adsensecustomsearchads.com'
   - '+.adsenseformobileapps.com'
@@ -194,6 +195,7 @@ payload:
   - '+.googleearth.com'
   - '+.googlefiber.com'
   - '+.googlefinland.com'
+  - '+.googlegroups.com'
   - '+.googlemail.com'
   - '+.googlemaps.com'
   - '+.googlepagecreator.com'

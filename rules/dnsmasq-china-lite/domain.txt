@@ -1,8 +1,8 @@
 # NAME: dnsmasq-china-lite
 # AUTHOR: believems
 # TYPE: domain
-# UPDATED: 2026-12-31 12:48:12 CST
-# TOTAL: 93582
+# UPDATED: 2027-01-01 13:04:02 CST
+# TOTAL: 93606
 +.1nfinite.ai
 +.502.ai
 +.accio.ai
@@ -41,7 +41,6 @@
 +.webuy.ai
 +.wegic.ai
 +.whoisspy.ai
-+.workbuddy.ai
 +.wul.ai
 +.xming.ai
 +.xmov.ai
@@ -1812,6 +1811,7 @@
 +.biaopu.cloud
 +.bmwchina.cloud
 +.candycake.cloud
++.chiffonmai.cloud
 +.cloudswift.cloud
 +.dclouds.cloud
 +.delaiyun.cloud
@@ -1836,6 +1836,7 @@
 +.nainiu30.cloud
 +.nsdt.cloud
 +.raysync.cloud
++.roai.cloud
 +.romens.cloud
 +.ruan.cloud
 +.smogfly.cloud
@@ -2006,6 +2007,7 @@
 +.92y.co
 +.98w.co
 +.99sy.co
++.advantagex.co
 +.amiao.co
 +.anlian.co
 +.appcpa.co
@@ -6349,6 +6351,7 @@
 +.5d6d.com
 +.5dashi.com
 +.5dgz.com
++.5dinc.com
 +.5ding.com
 +.5ds.com
 +.5earena.com
@@ -10579,6 +10582,7 @@
 +.attainsgroup.com
 +.attomotion.com
 +.attop.com
++.attrifytech.com
 +.atuoyi.com
 +.atwbz.com
 +.atyomi.com
@@ -23949,6 +23953,7 @@
 +.eo-ns.com
 +.eoaluminium.com
 +.eobuwieplonline.com
++.eodeliver.com
 +.eoemarket.com
 +.eoivisa.com
 +.eojofdrzei4.com
@@ -31717,6 +31722,7 @@
 +.hainanruiyuan.com
 +.hainanwangdai.com
 +.hainanyouxi.com
++.hainanyuanyu.com
 +.hainanzuojia.com
 +.hainawater.com
 +.hainiaowo.com
@@ -32880,6 +32886,7 @@
 +.health-china.com
 +.healthcareyun.com
 +.healthcn.com
++.healthlinkiot.com
 +.healthr.com
 +.healthych.com
 +.healthydigitallife.com
@@ -33317,6 +33324,7 @@
 +.heyou51.com
 +.heyplus.com
 +.heyria.com
++.heytapvideomode.com
 +.heytime.com
 +.heyuanxw.com
 +.heyun100.com
@@ -35577,6 +35585,7 @@
 +.huayun.com
 +.huayunfl.com
 +.huayuzj.com
++.huazan.com
 +.huazhangautomation.com
 +.huazhanggroup.com
 +.huazhen-gs.com
@@ -42520,6 +42529,7 @@
 +.kanshuhai.com
 +.kanshushi.com
 +.kansp.com
++.kantai8.com
 +.kantsuu.com
 +.kantu.com
 +.kanturj.com
@@ -48473,6 +48483,7 @@
 +.minipacs.com
 +.miniprogramadmin.com
 +.minirizhi.com
++.miniscloud.com
 +.minisforum.com
 +.minisoyo.com
 +.ministudy.com
@@ -49029,6 +49040,7 @@
 +.moxuangenet.com
 +.moyangmoyang.com
 +.moyann.com
++.moyincloud.com
 +.moyoyo.com
 +.moypk.com
 +.moyugroup.com
@@ -49797,6 +49809,7 @@
 +.nasge.com
 +.nasgetinfo.com
 +.nasinet.com
++.nassch.com
 +.nastcorp.com
 +.nasuiyile.com
 +.nasyeo.com
@@ -50302,7 +50315,6 @@
 +.ng021.com
 +.ngaacdn.com
 +.ngaagslb.com
-+.ngarihealth.com
 +.ngc-marine.com
 +.ngcgears.com
 +.ngctransmission.com
@@ -50402,6 +50414,7 @@
 +.nifdc.com
 +.nifengz.com
 +.nightanddaythegame.com
++.nihaocdn.com
 +.nihaodd.com
 +.nihaotw.com
 +.nihaowang.com
@@ -52525,6 +52538,7 @@
 +.packsky.com
 +.packtom.com
 +.packty.com
++.packyapi.com
 +.pacs-plus.com
 +.pactera.com
 +.paddlewaver.com
@@ -54821,6 +54835,7 @@
 +.qingyun-it.com
 +.qingyuntrip.com
 +.qingyunzu.com
++.qingyxr.com
 +.qingzhanshi.com
 +.qingzhicheng.com
 +.qingzhiwenku.com
@@ -58711,6 +58726,7 @@
 +.shanglischool.com
 +.shanglushan.com
 +.shanglv51.com
++.shangou.com
 +.shangpin.com
 +.shangpinshou.com
 +.shangpo.com
@@ -64108,6 +64124,7 @@
 +.tebie6.com
 +.tebiezhuan.com
 +.teboncapital.com
++.tec-do.com
 +.tecbbs.com
 +.tecenet.com
 +.tech-long.com
@@ -64562,6 +64579,7 @@
 +.tianheoil.com
 +.tianhepiano.com
 +.tianheplaza.com
++.tianheshiye.com
 +.tianhetech.com
 +.tianhongchina.com
 +.tianhonglaser.com
@@ -71344,6 +71362,7 @@
 +.xianyang888.com
 +.xianyongyong.com
 +.xianyouhe.com
++.xianyu.com
 +.xianyuange.com
 +.xianyugame.com
 +.xianyugouwu.com
@@ -80220,6 +80239,7 @@
 +.zmnh.com
 +.zmnjtwx.com
 +.zmnoa.com
++.zmoyun.com
 +.zmpal.com
 +.zmqh.com
 +.zmqmt.com
@@ -86654,6 +86674,7 @@
 +.miaozhunjing.net
 +.miaxis.net
 +.micro-x.net
++.microad.net
 +.microrui.net
 +.mid-link.net
 +.miditools.net
@@ -88412,6 +88433,7 @@
 +.wjedu.net
 +.wjhr.net
 +.wjsms.net
++.wkfm.net
 +.wlds.net
 +.wllxy.net
 +.wlnh.net
@@ -89467,6 +89489,7 @@
 +.yongheng.online
 +.ysdp.online
 +.yunqin.online
++.yxtv.online
 +.yywt.online
 +.zeshengshun.online
 +.zzxy.online
@@ -91350,6 +91373,7 @@
 +.wasd.plus
 +.xed.plus
 +.yhwjlp.plus
++.yunmu.plus
 +.zoot.plus
 +.boao.press
 +.cgc.press

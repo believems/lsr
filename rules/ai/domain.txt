@@ -1,8 +1,8 @@
 # NAME: ai
 # AUTHOR: believems
 # TYPE: domain
-# UPDATED: 2026-12-31 12:48:12 CST
-# TOTAL: 266
+# UPDATED: 2027-01-01 13:04:02 CST
+# TOTAL: 267
 +.statsigapi.net
 +.statsig.com
 +.featureassets.org
@@ -104,6 +104,7 @@
 +.typesafe.ai
 +.undetectable.ai
 +.vibes.ai
++.workbuddy.ai
 +.youmind.ai
 +.claude.app
 +.lovable.app

@@ -1,10 +1,10 @@
 # NAME: proxy-lite
 # AUTHOR: believems
 # TYPE: classical
-# UPDATED: 2026-12-31 12:48:12 CST
+# UPDATED: 2027-01-01 13:04:02 CST
 # DOMAIN-KEYWORD: 1
-# DOMAIN-SUFFIX: 18496
-# TOTAL: 18563
+# DOMAIN-SUFFIX: 18498
+# TOTAL: 18565
 payload:
   - DOMAIN-SUFFIX,sis001.com
   - DOMAIN-SUFFIX,6park.com
@@ -5769,7 +5769,6 @@ payload:
   - DOMAIN-SUFFIX,goofind.com
   - DOMAIN-SUFFIX,googleartproject.com
   - DOMAIN-SUFFIX,googlechinawebmaster.com
-  - DOMAIN-SUFFIX,googlegroups.com
   - DOMAIN-SUFFIX,googlehosted.com
   - DOMAIN-SUFFIX,googleideas.com
   - DOMAIN-SUFFIX,googleinsidesearch.com
@@ -8665,6 +8664,7 @@ payload:
   - DOMAIN-SUFFIX,nudelive.com
   - DOMAIN-SUFFIX,nudematurewomenpics.com
   - DOMAIN-SUFFIX,nudemilfporn.com
+  - DOMAIN-SUFFIX,nudeov.com
   - DOMAIN-SUFFIX,nudes7.com
   - DOMAIN-SUFFIX,nudespree.com
   - DOMAIN-SUFFIX,nudeteenladies.com
@@ -12625,6 +12625,7 @@ payload:
   - DOMAIN-SUFFIX,nix.dev
   - DOMAIN-SUFFIX,ozon.dev
   - DOMAIN-SUFFIX,pages.dev
+  - DOMAIN-SUFFIX,protobuf.dev
   - DOMAIN-SUFFIX,r2.dev
   - DOMAIN-SUFFIX,remna.dev
   - DOMAIN-SUFFIX,selectel.dev
@@ -16886,6 +16887,7 @@ payload:
   - DOMAIN-SUFFIX,scientificlinux.org
   - DOMAIN-SUFFIX,scitation.org
   - DOMAIN-SUFFIX,scpdb.org
+  - DOMAIN-SUFFIX,scriptcat.org
   - DOMAIN-SUFFIX,seamonkey-project.org
   - DOMAIN-SUFFIX,seaporn.org
   - DOMAIN-SUFFIX,securityinabox.org

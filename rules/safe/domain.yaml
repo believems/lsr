@@ -1,8 +1,8 @@
 # NAME: safe
 # AUTHOR: believems
 # TYPE: domain
-# UPDATED: 2026-12-31 12:48:12 CST
-# TOTAL: 1525
+# UPDATED: 2027-01-01 13:04:02 CST
+# TOTAL: 1526
 payload:
   - '+.okx.ac'
   - '+.hsbc.ae'
@@ -1391,6 +1391,7 @@ payload:
   - '+.transstroybank.ru'
   - '+.travel-tec.ru'
   - '+.tsbnk.ru'
+  - '+.tt.ru'
   - '+.ubrr.ru'
   - '+.umbank.ru'
   - '+.unicredit.ru'

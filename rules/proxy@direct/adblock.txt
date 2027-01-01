@@ -1,7 +1,7 @@
 # NAME: proxy@direct
 # AUTHOR: believems
 # TYPE: adblock
-# UPDATED: 2026-12-31 12:48:12 CST
+# UPDATED: 2027-01-01 13:04:02 CST
 # TOTAL: 292
 ||21vbc.com^
 ||21vbluecloud.com^

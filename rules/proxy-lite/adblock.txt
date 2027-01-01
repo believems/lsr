@@ -1,8 +1,8 @@
 # NAME: proxy-lite
 # AUTHOR: believems
 # TYPE: adblock
-# UPDATED: 2026-12-31 12:48:12 CST
-# TOTAL: 18563
+# UPDATED: 2027-01-01 13:04:02 CST
+# TOTAL: 18565
 ||sis001.com^
 ||6park.com^
 ||xwbo.com^
@@ -5766,7 +5766,6 @@
 ||goofind.com^
 ||googleartproject.com^
 ||googlechinawebmaster.com^
-||googlegroups.com^
 ||googlehosted.com^
 ||googleideas.com^
 ||googleinsidesearch.com^
@@ -8662,6 +8661,7 @@
 ||nudelive.com^
 ||nudematurewomenpics.com^
 ||nudemilfporn.com^
+||nudeov.com^
 ||nudes7.com^
 ||nudespree.com^
 ||nudeteenladies.com^
@@ -12622,6 +12622,7 @@
 ||nix.dev^
 ||ozon.dev^
 ||pages.dev^
+||protobuf.dev^
 ||r2.dev^
 ||remna.dev^
 ||selectel.dev^
@@ -16883,6 +16884,7 @@
 ||scientificlinux.org^
 ||scitation.org^
 ||scpdb.org^
+||scriptcat.org^
 ||seamonkey-project.org^
 ||seaporn.org^
 ||securityinabox.org^

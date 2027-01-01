@@ -1,10 +1,10 @@
 # NAME: google
 # AUTHOR: believems
 # TYPE: classical
-# UPDATED: 2026-12-31 12:48:12 CST
+# UPDATED: 2027-01-01 13:04:02 CST
 # DOMAIN-KEYWORD: 0
-# DOMAIN-SUFFIX: 633
-# TOTAL: 634
+# DOMAIN-SUFFIX: 635
+# TOTAL: 636
 payload:
   - DOMAIN-SUFFIX,google.ad
   - DOMAIN-SUFFIX,blogspot.ae
@@ -100,6 +100,7 @@ payload:
   - DOMAIN-SUFFIX,actifio.com
   - DOMAIN-SUFFIX,admeld.com
   - DOMAIN-SUFFIX,admob.com
+  - DOMAIN-SUFFIX,adsbygoogle.com
   - DOMAIN-SUFFIX,adsense.com
   - DOMAIN-SUFFIX,adsensecustomsearchads.com
   - DOMAIN-SUFFIX,adsenseformobileapps.com
@@ -196,6 +197,7 @@ payload:
   - DOMAIN-SUFFIX,googleearth.com
   - DOMAIN-SUFFIX,googlefiber.com
   - DOMAIN-SUFFIX,googlefinland.com
+  - DOMAIN-SUFFIX,googlegroups.com
   - DOMAIN-SUFFIX,googlemail.com
   - DOMAIN-SUFFIX,googlemaps.com
   - DOMAIN-SUFFIX,googlepagecreator.com

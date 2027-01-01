@@ -1,8 +1,8 @@
 # NAME: proxy-lite
 # AUTHOR: believems
 # TYPE: domain
-# UPDATED: 2026-12-31 12:48:12 CST
-# TOTAL: 18562
+# UPDATED: 2027-01-01 13:04:02 CST
+# TOTAL: 18564
 +.sis001.com
 +.6park.com
 +.xwbo.com
@@ -5765,7 +5765,6 @@ straitsx-826709081262441084-b790f87a2ae6fd417434295.freshchat.com
 +.goofind.com
 +.googleartproject.com
 +.googlechinawebmaster.com
-+.googlegroups.com
 +.googlehosted.com
 +.googleideas.com
 +.googleinsidesearch.com
@@ -8661,6 +8660,7 @@ aurora-customization-usw2.lithium.com
 +.nudelive.com
 +.nudematurewomenpics.com
 +.nudemilfporn.com
++.nudeov.com
 +.nudes7.com
 +.nudespree.com
 +.nudeteenladies.com
@@ -12621,6 +12621,7 @@ rss.datuan.dev
 +.nix.dev
 +.ozon.dev
 +.pages.dev
++.protobuf.dev
 +.r2.dev
 +.remna.dev
 +.selectel.dev
@@ -16882,6 +16883,7 @@ firstsearch.oclc.org
 +.scientificlinux.org
 +.scitation.org
 +.scpdb.org
++.scriptcat.org
 +.seamonkey-project.org
 +.seaporn.org
 +.securityinabox.org

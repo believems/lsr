@@ -1,8 +1,8 @@
 # NAME: proxy-lite
 # AUTHOR: believems
 # TYPE: domain
-# UPDATED: 2026-12-31 12:48:12 CST
-# TOTAL: 18562
+# UPDATED: 2027-01-01 13:04:02 CST
+# TOTAL: 18564
 payload:
   - '+.sis001.com'
   - '+.6park.com'
@@ -5766,7 +5766,6 @@ payload:
   - '+.goofind.com'
   - '+.googleartproject.com'
   - '+.googlechinawebmaster.com'
-  - '+.googlegroups.com'
   - '+.googlehosted.com'
   - '+.googleideas.com'
   - '+.googleinsidesearch.com'
@@ -8662,6 +8661,7 @@ payload:
   - '+.nudelive.com'
   - '+.nudematurewomenpics.com'
   - '+.nudemilfporn.com'
+  - '+.nudeov.com'
   - '+.nudes7.com'
   - '+.nudespree.com'
   - '+.nudeteenladies.com'
@@ -12622,6 +12622,7 @@ payload:
   - '+.nix.dev'
   - '+.ozon.dev'
   - '+.pages.dev'
+  - '+.protobuf.dev'
   - '+.r2.dev'
   - '+.remna.dev'
   - '+.selectel.dev'
@@ -16883,6 +16884,7 @@ payload:
   - '+.scientificlinux.org'
   - '+.scitation.org'
   - '+.scpdb.org'
+  - '+.scriptcat.org'
   - '+.seamonkey-project.org'
   - '+.seaporn.org'
   - '+.securityinabox.org'
