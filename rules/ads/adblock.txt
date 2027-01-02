@@ -1,7 +1,7 @@
 # NAME: ads
 # AUTHOR: believems
 # TYPE: adblock
-# UPDATED: 2027-01-01 17:58:22 CST
+# UPDATED: 2027-01-02 12:37:48 CST
 # TOTAL: 12244
 ||dc-dragate-cn.heytapmobi.com^
 ||audio.ad^
@@ -6346,7 +6346,6 @@
 ||linksoutside.com^
 ||linkstable.com^
 ||linkstorms.com^
-||linkswaper.com^
 ||linksynergy.com^
 ||linktarget.com^
 ||linkvertise.com^
@@ -11093,6 +11092,7 @@
 ||connectad.io^
 ||track.customer.io^
 ||track-eu.customer.io^
+||discover-tech.io^
 ||districtm.io^
 ||dnsdelegation.io^
 ||dsp.io^

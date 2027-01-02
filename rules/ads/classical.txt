@@ -1,7 +1,7 @@
 # NAME: ads
 # AUTHOR: believems
 # TYPE: classical
-# UPDATED: 2027-01-01 17:58:22 CST
+# UPDATED: 2027-01-02 12:37:48 CST
 # DOMAIN-KEYWORD: 0
 # DOMAIN-SUFFIX: 11996
 # TOTAL: 12244
@@ -6348,7 +6348,6 @@ DOMAIN-SUFFIX,linkreferral.com
 DOMAIN-SUFFIX,linksoutside.com
 DOMAIN-SUFFIX,linkstable.com
 DOMAIN-SUFFIX,linkstorms.com
-DOMAIN-SUFFIX,linkswaper.com
 DOMAIN-SUFFIX,linksynergy.com
 DOMAIN-SUFFIX,linktarget.com
 DOMAIN-SUFFIX,linkvertise.com
@@ -11095,6 +11094,7 @@ DOMAIN-SUFFIX,cointraffic.io
 DOMAIN-SUFFIX,connectad.io
 DOMAIN-SUFFIX,track.customer.io
 DOMAIN-SUFFIX,track-eu.customer.io
+DOMAIN-SUFFIX,discover-tech.io
 DOMAIN-SUFFIX,districtm.io
 DOMAIN-SUFFIX,dnsdelegation.io
 DOMAIN-SUFFIX,dsp.io

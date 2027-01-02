@@ -1,8 +1,8 @@
 # NAME: direct-lite
 # AUTHOR: believems
 # TYPE: adblock
-# UPDATED: 2027-01-01 17:58:22 CST
-# TOTAL: 32520
+# UPDATED: 2027-01-02 12:37:48 CST
+# TOTAL: 32576
 ||cnpc^
 ||petrochina^
 ||klszkj.com^
@@ -1289,6 +1289,7 @@
 ||21jingji.com^
 ||21kunpeng.com^
 ||21stpet.com^
+||21wecan.com^
 ||2220077.com^
 ||2265.com^
 ||233.com^
@@ -1389,6 +1390,7 @@
 ||360buyimg.com^
 ||360buyinternational.com^
 ||360casb.com^
+||360che.com^
 ||360cloudwaf.com^
 ||360daikuan.com^
 ||360digitech.com^
@@ -2643,6 +2645,7 @@
 ||aifind.com^
 ||aifneg.com^
 ||aiforceagent.com^
+||aifuwus.com^
 ||aigameonline.com^
 ||aiganggu.com^
 ||aigc-cloud.com^
@@ -3348,6 +3351,7 @@
 ||aprwork.com^
 ||apsaraun.com^
 ||apumiao.com^
+||apusic.com^
 ||apwrna.com^
 ||apwxivma.com^
 ||aqaqzgvaz.com^
@@ -4009,6 +4013,7 @@
 ||big4s.com^
 ||bigda.com^
 ||bigdatacq.com^
+||bigdataxy.com^
 ||bigesj.com^
 ||bigops.com^
 ||bigxianbing.com^
@@ -4586,6 +4591,7 @@
 ||cainiaoyizhan.com^
 ||cait.com^
 ||caitjz.com^
+||caiwennews.com^
 ||caixin.com^
 ||caiyu.com^
 ||caiyun.com^
@@ -4630,6 +4636,7 @@
 ||career-post.com^
 ||careersciencelab.com^
 ||careforeyou.com^
+||cargeer.com^
 ||carkcermo.com^
 ||carnoc.com^
 ||casarte.com^
@@ -4972,6 +4979,7 @@
 ||changbavideo.com^
 ||changdunovel.com^
 ||changdupingtai.com^
+||changhong.com^
 ||changhonge.com^
 ||changhongit.com^
 ||changhu12333.com^
@@ -5685,6 +5693,7 @@
 ||cnkidoi.com^
 ||cnkitech.com^
 ||cnknots.com^
+||cnledw.com^
 ||cnlvcc.com^
 ||cnmanhua.com^
 ||cnmo.com^
@@ -6161,6 +6170,7 @@
 ||d10a.com^
 ||d1109.com^
 ||d11a.com^
+||d1ev.com^
 ||d1wz.com^
 ||d22a.com^
 ||d5d4d.com^
@@ -6894,6 +6904,7 @@
 ||dragonest.com^
 ||dragonsoftit.com^
 ||drai72aavcanb.com^
+||dramx.com^
 ||dratio.com^
 ||drawdraw.com^
 ||drawyoo.com^
@@ -6908,6 +6919,8 @@
 ||dreamxr.com^
 ||drivergenius.com^
 ||drivergenius3.com^
+||droi.com^
+||droitong.com^
 ||drophone.com^
 ||drophone-hive.com^
 ||drp321.com^
@@ -7724,6 +7737,7 @@
 ||ezcyzmfdx.com^
 ||ezhaoxi.com^
 ||ezicwgrig.com^
+||ezijing.com^
 ||eziot.com^
 ||ezsuperfans.com^
 ||eztmrwdfq.com^
@@ -9007,6 +9021,7 @@
 ||gsuxcvev.com^
 ||gsxcdn.com^
 ||gsxservice.com^
+||gsxtj.com^
 ||gsxtoupiao.com^
 ||gszq.com^
 ||gszs365.com^
@@ -9119,6 +9134,7 @@
 ||guanjiau51.com^
 ||guanlannet.com^
 ||guanyierp.com^
+||guanyiyun.com^
 ||guardease.com^
 ||guardts.com^
 ||guava19.com^
@@ -9206,6 +9222,7 @@
 ||gwkuyxzbe.com^
 ||gworg.com^
 ||gwpwmggmc.com^
+||gwy.com^
 ||gwy1.com^
 ||gx8i64mc.com^
 ||gx966888.com^
@@ -10172,6 +10189,7 @@
 ||hrcthr.com^
 ||hrcwelink.com^
 ||hrflag.com^
+||hrloo.com^
 ||hrsecn.com^
 ||hrxhpj.com^
 ||hrzhan.com^
@@ -10189,6 +10207,7 @@
 ||hspqg.com^
 ||hsslab.com^
 ||hssrcw.com^
+||hstong.com^
 ||hsview.com^
 ||ht31t.com^
 ||htcases.com^
@@ -10523,6 +10542,7 @@
 ||hygrasp.com^
 ||hygxbgd.com^
 ||hyhmba.com^
+||hyhudong.com^
 ||hyitis.com^
 ||hyjyy.com^
 ||hyorient.com^
@@ -10703,6 +10723,7 @@
 ||ichat800.com^
 ||ichatlink.com^
 ||ichecklink.com^
+||ichemsafe.com^
 ||ichengiam.com^
 ||iciba.com^
 ||icicri.com^
@@ -10821,10 +10842,13 @@
 ||iflycreate.com^
 ||iflydatahub.com^
 ||iflydigital.com^
+||iflydocs.com^
 ||iflyhealth.com^
 ||iflyhed.com^
 ||iflyink.com^
 ||iflyits.com^
+||iflynote.com^
+||iflypix.com^
 ||iflyread.com^
 ||iflyrec.com^
 ||iflyresearch.com^
@@ -11571,6 +11595,7 @@
 ||jdxlt2.com^
 ||jdxltest.com^
 ||jdxpoc.com^
+||jdy.com^
 ||jdyhunliji.com^
 ||jdzhengqi.com^
 ||jdzj.com^
@@ -12326,6 +12351,7 @@
 ||kddaoyou.com^
 ||kddsvip.com^
 ||kdeascloud.com^
+||kdfpy.com^
 ||kdgalaxy.com^
 ||kdlapi.com^
 ||kdlaps.com^
@@ -12336,6 +12362,7 @@
 ||kdtmc.com^
 ||kdweibo.com^
 ||kdxy.com^
+||kdzwy.com^
 ||ke.com^
 ||kebenzm.com^
 ||keboyunxiao.com^
@@ -12434,6 +12461,7 @@
 ||kingcloudad.com^
 ||kingdee.com^
 ||kingdeeabc.com^
+||kingdeect.com^
 ||kingdeepay.com^
 ||kinghomechina.com^
 ||kingrebo.com^
@@ -12553,6 +12581,7 @@
 ||kongpm.com^
 ||kongyihuilong.com^
 ||kongzhongtalk.com^
+||konka.com^
 ||koocdn.com^
 ||kooeast.com^
 ||kookong.com^
@@ -13264,6 +13293,7 @@
 ||leyick.com^
 ||leyiec.com^
 ||leyire.com^
+||leyoujia.com^
 ||leyoumall.com^
 ||leyuansu.com^
 ||leyunxiao.com^
@@ -13272,6 +13302,7 @@
 ||lezi.com^
 ||lf16j.com^
 ||lfex.com^
+||lfppt.com^
 ||lgb360.com^
 ||lgstatic.com^
 ||lh13.com^
@@ -13520,6 +13551,7 @@
 ||llsttapp.com^
 ||llswork.com^
 ||lmmindex.com^
+||lmtw.com^
 ||ln-pieces.com^
 ||lnch-tech.com^
 ||lncldapi.com^
@@ -13973,6 +14005,7 @@
 ||meegobeta.com^
 ||meeshow.com^
 ||meet-fun.com^
+||meethome.com^
 ||meeting-vip.com^
 ||meeting365.com^
 ||meetingoffice.com^
@@ -13999,6 +14032,7 @@
 ||meika360.com^
 ||meilaoshi.com^
 ||meili-inc.com^
+||meiling.com^
 ||meilishengyue.com^
 ||meilishuo.com^
 ||meilixuexiao.com^
@@ -14110,6 +14144,7 @@
 ||mengwplay.com^
 ||mengwwebsite.com^
 ||mengwyouxi.com^
+||mengya.com^
 ||mengyutech.com^
 ||mengziyuan.com^
 ||meqgmtfbv.com^
@@ -14313,6 +14348,7 @@
 ||mingfudns.com^
 ||mingfuyun.com^
 ||minglixt.com^
+||mingluji.com^
 ||mingshi100.com^
 ||minguen.com^
 ||minguotupian.com^
@@ -16617,6 +16653,7 @@
 ||qiyuesuo.com^
 ||qiyukeji88.com^
 ||qiyukf.com^
+||qizhidao.com^
 ||qizou123.com^
 ||qizuang.com^
 ||qjhzrc.com^
@@ -17255,6 +17292,7 @@
 ||redenmc.com^
 ||redfcv.com^
 ||redmagic.com^
+||redocn.com^
 ||redshoppingmall.com^
 ||refengli.com^
 ||regengxin.com^
@@ -19354,6 +19392,7 @@
 ||suwell.com^
 ||suxiaoban.com^
 ||suyur.com^
+||suzhoubank.com^
 ||suzhouyicai.com^
 ||suzuki-china.com^
 ||svccdn.com^
@@ -19465,6 +19504,8 @@
 ||szgy-coupon.com^
 ||szhdy.com^
 ||szhk.com^
+||szhome.com^
+||szhomeimg.com^
 ||szhtp.com^
 ||szjc.com^
 ||szjchkc.com^
@@ -20546,6 +20587,7 @@
 ||tosspai.com^
 ||totapps.com^
 ||totope.com^
+||touchev.com^
 ||touchtvapp.com^
 ||touchtvh5.com^
 ||touchxd.com^
@@ -20783,6 +20825,7 @@
 ||tujiacdn.com^
 ||tujing-tec.com^
 ||tujingtec.com^
+||tukuppt.com^
 ||tulingcdn.com^
 ||tulingdns.com^
 ||tulingidc.com^
@@ -22443,6 +22486,7 @@
 ||wogwczfrs.com^
 ||wohoney.com^
 ||wohst8.com^
+||wojiacloud.com^
 ||wolai.com^
 ||wom186.com^
 ||womai.com^
@@ -22750,6 +22794,7 @@
 ||wygugu.com^
 ||wyjianzhan.com^
 ||wyjsq.com^
+||wykw.com^
 ||wyomuwtvc.com^
 ||wyqcd.com^
 ||wyspczrdz.com^
@@ -22922,6 +22967,7 @@
 ||xftransa.com^
 ||xfxt7.com^
 ||xfxuexi.com^
+||xfyousheng.com^
 ||xfyun.com^
 ||xfzhixue.com^
 ||xfzhyy.com^
@@ -23268,6 +23314,7 @@
 ||xindongnvsheng.com^
 ||xinerban.com^
 ||xinfangcheng.com^
+||xinfei.com^
 ||xinfushe.com^
 ||xingdongliu.com^
 ||xinge.com^
@@ -23782,6 +23829,7 @@
 ||xueqiunet.com^
 ||xueqiunews.com^
 ||xuersi.com^
+||xueshu.com^
 ||xueshucha.com^
 ||xuetangonline.com^
 ||xuetangx.com^
@@ -24192,12 +24240,14 @@
 ||yechengbx.com^
 ||yedone.com^
 ||yeedian365.com^
+||yeelight.com^
 ||yeepay.com^
 ||yeepaycdn.com^
 ||yeepaygroup.com^
 ||yeevcc.com^
 ||yeieuppvx.com^
 ||yekmowcru.com^
+||yemacaijing.com^
 ||yemasports.com^
 ||yepiaotong.com^
 ||yeptqpfs.com^
@@ -24559,6 +24609,7 @@
 ||yodorun.com^
 ||yodosmart.com^
 ||yogurt3488.com^
+||yohipay.com^
 ||yoholm.com^
 ||yokagames.com^
 ||yokaverse.com^
@@ -24877,6 +24928,7 @@
 ||yundasc.com^
 ||yundashi360.com^
 ||yundasys.com^
+||yundeeiot.com^
 ||yundongjiutian.com^
 ||yundouxueyuan.com^
 ||yunduanyx.com^
@@ -25165,6 +25217,7 @@
 ||zaifan.com^
 ||zaih.com^
 ||zaijia.com^
+||zaimanhua.com^
 ||zaixian-fanyi.com^
 ||zaixiankaoshi.com^
 ||zaixianpc.com^
@@ -30134,6 +30187,7 @@
 ||newssc.org^
 ||nihaoafrica.org^
 ||nowcoder.org^
+||openeuler.org^
 ||openjia.org^
 ||openrasp.org^
 ||oracle-tencent.org^
@@ -30154,6 +30208,7 @@
 ||rubyconfchina.org^
 ||ruijieyun.org^
 ||ruyisuan.org^
+||sae-china.org^
 ||sangfor.org^
 ||secmp.org^
 ||seebug.org^
@@ -30595,6 +30650,7 @@
 ||bohrium.tech^
 ||bqhealth.tech^
 ||bytedanceinfo.tech^
+||catarc.tech^
 ||cf-ns.tech^
 ||chaitin.tech^
 ||chatu.tech^

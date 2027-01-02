@@ -1,10 +1,10 @@
 # NAME: safe
 # AUTHOR: believems
 # TYPE: classical
-# UPDATED: 2027-01-01 17:58:22 CST
+# UPDATED: 2027-01-02 12:37:49 CST
 # DOMAIN-KEYWORD: 0
-# DOMAIN-SUFFIX: 1514
-# TOTAL: 1526
+# DOMAIN-SUFFIX: 1516
+# TOTAL: 1528
 payload:
   - DOMAIN-SUFFIX,okx.ac
   - DOMAIN-SUFFIX,hsbc.ae
@@ -1426,6 +1426,8 @@ payload:
   - DOMAIN-SUFFIX,huobi.sc
   - DOMAIN-SUFFIX,mastercard.se
   - DOMAIN-SUFFIX,visa.se
+  - DOMAIN-SUFFIX,alfa.fp.f6.security
+  - DOMAIN-SUFFIX,vtb.fp.f6.security
   - DOMAIN-SUFFIX,gateio.services
   - DOMAIN-SUFFIX,hsbc.com.sg
   - DOMAIN-SUFFIX,ibkr.com.sg
